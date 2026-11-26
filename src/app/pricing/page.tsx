@@ -10,6 +10,7 @@ import {
 import { AppleGlyph } from "@/components/home/icons";
 import PlanSheet from "./PlanSheet";
 import PriceChart from "./PriceChart";
+import WatchCompare from "./WatchCompare";
 import s from "./pricing.module.css";
 
 const APP_STORE_URL = "https://apps.apple.com/app/merios/id6760352598";
@@ -18,7 +19,7 @@ const APP_STORE_LINK = "https://apps.apple.com/app/merios/id6760352598?pt=128637
 
 const TITLE = "Merios Pricing";
 const DESCRIPTION =
-  "Merios is free to download on the App Store; the daily score is free for good. Merios Plus is $69/year with a 3-day free trial. Lab work is not included.";
+  "Merios is free to download; the daily side and your first lab report are free. Merios Plus is $69/year with a 3-day free trial. Lab work is not included.";
 
 /**
  * A real pricing page, restored.
@@ -55,7 +56,11 @@ const FAQ_ITEMS = [
   },
   {
     q: "Is there a free version of Merios?",
-    a: "Yes. The daily side of the app is free for good: your daily Merios Score, the Activity, Recovery and Zen pillars, the live monitor, the journal and cycle logging. You can also enter blood markers by hand and see each one in its range, and any report already written for you stays readable. Scanning a lab report, the in-depth blood view with biological age, and Insights are part of Merios Plus. There is no ad-supported tier — Plus pays for the product, so it does not need to monetize your health data.",
+    a: "Yes. The daily side of the app is free for good: Today, Sleep, Activity and Zen from your Apple Health data, the morning check-in, the weekly challenge, Breathe and the journal. Your first lab report is scanned and read free too, every value in its range, and you can enter markers by hand at any time. Every report after the first, the in-depth blood view with biological age, your 7-day score and the monthly report are part of Merios Plus. There is no ad-supported tier — Plus pays for the product, so it does not need to monetize your health data.",
+  },
+  {
+    q: "Do I need a Whoop, an Oura Ring or another device?",
+    a: "No. Merios reads what your Apple Watch and your iPhone already record in Apple Health, and the daily side is free. A Whoop membership starts at $199 a year with the band included, and an Oura Ring 5 starts at $299 with a membership at $5.99 a month or $69.99 a year (prices on whoop.com and ouraring.com, November 26, 2026).",
   },
   {
     q: "Does the price include blood tests?",
@@ -107,7 +112,7 @@ export default function PricingPage() {
         availability: "https://schema.org/InStock",
         url: APP_STORE_URL,
         description:
-          "Free to download. The daily Merios Score, the Activity, Recovery and Zen pillars, the journal and manual marker entry are free for good. iPhone, iOS 15.1 or later, on the App Store in 174 countries and regions.",
+          "Free to download. Today, Sleep, Activity and Zen, the morning check-in, the journal, your first lab report scanned and read, and manual marker entry are free for good. iPhone, iOS 15.1 or later, on the App Store in 174 countries and regions.",
       },
       {
         "@type": "Offer",
@@ -117,7 +122,7 @@ export default function PricingPage() {
         availability: "https://schema.org/InStock",
         url: APP_STORE_URL,
         description:
-          "Lab report scans, blood in depth with biological age, Insights and the monthly report. Billed yearly, with a 3-day free trial.",
+          "Every lab report after the first (the first is read free), blood in depth with biological age, the 7-day score and the monthly report. Billed yearly, with a 3-day free trial.",
         priceSpecification: {
           "@type": "UnitPriceSpecification",
           price: "69.00",
@@ -194,9 +199,9 @@ export default function PricingPage() {
               Merios Plus is <em>$69 a year.</em>
             </h1>
             <p className={`he ${s.lede}`} style={{ "--he-d": "0.16s" } as CSSProperties}>
-              The app is free to download on the App Store, and the daily score is free for
-              good. Plus costs $69/year with a 3‑day free trial on the annual plan. Blood work is
-              not included — Merios reads panels you already have.
+              The app is free to download on the App Store. The daily side and your first lab
+              report are free for good. Plus costs $69/year with a 3‑day free trial on the annual
+              plan. Blood work is not included — Merios reads panels you already have.
             </p>
           </div>
         </section>
@@ -242,6 +247,9 @@ export default function PricingPage() {
             </div>
           </div>
         </section>
+
+        {/* ─── The watch side: Merios against Livity, WHOOP and Oura ─── */}
+        <WatchCompare />
 
         {/* ─── What you are not paying for · Availability ─── */}
         <section aria-label="What you are not paying for, and availability" className={s.facts}>
@@ -319,7 +327,7 @@ export default function PricingPage() {
                   <span>Get the app</span>
                 </p>
                 <h2 id="get-title" className={s.getTitle}>
-                  Start free. <em>Add Plus when your blood test lands.</em>
+                  Start free. <em>Add Plus when your next blood test lands.</em>
                 </h2>
                 <p className={s.getMeta}>
                   iPhone · iOS 15.1 or later · On the App Store in 174 countries and regions

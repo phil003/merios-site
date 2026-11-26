@@ -59,6 +59,8 @@ const STATIC_ROUTES = [
   { path: '/how-it-works', priority: 0.9, changefreq: 'monthly' },
   { path: '/early-access', priority: 0.9, changefreq: 'monthly' },
   { path: '/pricing', priority: 0.9, changefreq: 'monthly' },
+  { path: '/apple-watch', priority: 0.9, changefreq: 'monthly' },
+  { path: '/bloodwork', priority: 0.9, changefreq: 'monthly' },
   { path: '/science', priority: 0.8, changefreq: 'monthly' },
   { path: '/blog', priority: 0.8, changefreq: 'weekly' },
   { path: '/compare', priority: 0.8, changefreq: 'monthly' },

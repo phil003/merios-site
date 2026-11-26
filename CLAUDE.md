@@ -45,6 +45,53 @@ card-level surface, no detail route:
 Code source of truth: `src/content/biomarkers.ts` (exports `PILLARS` +
 `BLOOD_SYSTEMS`).
 
+## Two ways in (since the 2.2, branch of 26 Nov 2026)
+
+Merios has two doors for one app (doc "Merios — double positionnement (montre /
+sang) et refonte du site face à Livity",
+https://claude.ai/artifact/CUAH78HxxqqsjxU9Ph5xue):
+
+- **The watch way**: `/apple-watch`. "Your Apple Watch knows more than it tells
+  you." · "No extra device needed." · "Free, every day."
+- **The blood way**: `/bloodwork`. "Your last blood test, finally readable." ·
+  "First report free. No new blood draw."
+- **The bridge**: "Your blood test sees one day. Your watch saw the other 364."
+  **Signature**: "Merios, the preventive health platform for your iPhone."
+
+The home hero opens both doors; the three rings (`Days`) come second. Both pages
+are built from the home primitives (`src/components/home/home.css`, `.hv2`
+scope) plus `src/components/paths/` (`PathHero`, `PathFaq`, `PathClose`,
+`paths.css`).
+
+Claims (the site says what the live app does, no more, no less):
+
+- Free = the daily side (Apple Health import, Today, Sleep, Activity, Zen and
+  their 24-hour and 7-day charts, morning check-in, weekly challenge, Breathe,
+  journal) **and the first lab report**, scanned and read. Merios Plus = every
+  report after the first, blood in depth, biological age, the 7-day score, a
+  full year of every daily line, the monthly report. Source: the App Store
+  listing of the live version (`app/REFONTE_UX_2.2/METADONNEES_ASC_2.2.md`).
+- "Explained", never a training instruction ("push or rest") until the live
+  app gives one. What a later version adds reaches the site on its release day.
+- Garmin, Oura and Whoop are competitors, never sources: Merios reads Apple
+  Health only and sees "only what they write to Apple Health".
+- Never a review, a rating, a user count or a badge that does not exist; no
+  medical promise; HDS never claimed; never an invented medical reviewer;
+  "Merios", never "Merios Plus" as the app's name.
+- A competitor price carries its source link and the date it was read
+  (`src/app/pricing/content.ts` → `WATCH_COMPARE`).
+
+**Get the app.** Every "Get the app" link points at `/early-access` (the page
+for a computer: App Store badge and QR code). On iPhone and iPad, an inline
+script in the root layout (`src/lib/getApp.ts`) sends the click straight to
+the App Store with the page's campaign (`ct`). Never hard-code a different
+target in a page; use `/early-access?from=<slug>` to name the campaign, and
+`data-ppid` for an App Store custom product page once one exists.
+
+**Protected pages (Phil's decision).** `/tools/lpa-unit-converter` and
+`/blog/best-blood-test-tracking-apps` bring 63 % of Google clicks (GSC, Nov
+2026): their URL, title and content never change without Phil's go.
+
 ## Design direction (site v2 "Open Sky", live since 25 Nov 2026)
 
 "Your health, finally readable." The art direction is a sunrise: haze reading

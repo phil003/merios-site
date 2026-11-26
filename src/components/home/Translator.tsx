@@ -99,7 +99,7 @@ export default function Translator() {
   return (
     <section id="translate" className="hv2-sec hv2-translate" aria-labelledby="translate-title">
       <div className="hv2-wrap">
-        <p className="hv2-eyebrow">01 · The translation</p>
+        <p className="hv2-eyebrow">02 · The translation</p>
         <h2 className="hv2-h2 hv2-translate__title" id="translate-title">
           Your lab report <em>wasn&rsquo;t written for you.</em>
         </h2>

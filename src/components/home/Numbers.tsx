@@ -1,14 +1,21 @@
 import CountUp from "./CountUp";
 
 /* Key figures under the hero (Home2). Each one restates a fact the page makes
-   below: 160+ biomarkers, most reports read in under a minute, 365 days of
-   Apple Health, data never sold. */
+   below: 365 days of Apple Health (the watch way in comes first since the two
+   doors), 160+ biomarkers, most reports read in under a minute, data never
+   sold. */
 
 export default function Numbers() {
   return (
     <section className="hv2-numbers" aria-label="Merios in numbers">
       <div className="hv2-wrap">
         <ul className="hv2-numbers__grid">
+          <li>
+            <p className="hv2-num">
+              <CountUp to={365} />
+            </p>
+            <p className="hv2-num__label">days of Apple Health, read on your first day</p>
+          </li>
           <li>
             <p className="hv2-num">
               <span>
@@ -23,12 +30,6 @@ export default function Numbers() {
               <small>min</small>
             </p>
             <p className="hv2-num__label">for most reports, from photo to plain English</p>
-          </li>
-          <li>
-            <p className="hv2-num">
-              <CountUp to={365} />
-            </p>
-            <p className="hv2-num__label">days of Apple Health, read on your first day</p>
           </li>
           <li>
             <p className="hv2-num">0</p>

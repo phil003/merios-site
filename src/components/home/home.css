@@ -188,14 +188,14 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, rgb(238 240 251 / 0.62) 0%, rgb(238 240 251 / 0.3) 36%, rgb(238 240 251 / 0) 58%);
+  background: linear-gradient(90deg, rgb(238 240 251 / 0.72) 0%, rgb(238 240 251 / 0.46) 38%, rgb(238 240 251 / 0) 60%);
 }
-.hv2-hero__copy { max-width: 680px; }
+.hv2-hero__copy { max-width: 700px; }
 .hv2-hero__title {
   margin-top: 26px;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(52px, 7vw, 100px);
+  font-size: clamp(44px, 5.8vw, 84px);
   line-height: 0.94;
   letter-spacing: -0.05em;
   text-wrap: balance;
@@ -207,7 +207,70 @@
   line-height: 1.5;
   color: var(--color-ink);
 }
-.hv2-hero__ctas { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 14px; }
+.hv2-hero__ctas { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.hv2-hero__assure {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--color-ink);
+}
+
+/* The two doors (2.2): glass cards, one per way in. Side by side from 600px,
+   stacked on a phone. The whole card is the link (44px+ target). */
+.hv2-doors {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 640px;
+  list-style: none;
+  padding: 0;
+}
+.hv2-door {
+  height: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 12px;
+  padding: 16px 16px 18px;
+  border-radius: 22px;
+  background: rgb(255 255 255 / 0.66);
+  border: 1.5px solid rgb(255 255 255 / 0.9);
+  -webkit-backdrop-filter: var(--hv2-blur);
+  backdrop-filter: var(--hv2-blur);
+  box-shadow: 0 10px 30px -18px rgb(24 33 63 / 0.35);
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: background 300ms var(--hv2-ease), transform 300ms var(--hv2-ease);
+}
+.hv2-door:hover { background: rgb(255 255 255 / 0.82); transform: translateY(-2px); }
+.hv2-door__icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.8);
+  color: var(--color-link);
+}
+.hv2-door__text { display: grid; gap: 3px; min-width: 0; }
+.hv2-door__kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-link);
+}
+.hv2-door__title { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+.hv2-door__line { font-size: 14px; line-height: 1.4; color: var(--color-ink-secondary, #434B69); }
+.hv2-door__arrow { margin-top: 4px; color: var(--color-link); transition: transform 300ms var(--hv2-ease); }
+.hv2-door:hover .hv2-door__arrow { transform: translateX(3px); }
+@media (max-width: 599px) {
+  .hv2-doors { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hv2-door, .hv2-door:hover { transition: none; transform: none; }
+}
 /* Under 960px (phones and tablets) the copy sits on the dawn above the photo,
    so no line of text ever crosses the runner; the film plays in its own frame. */
 @media (max-width: 959px) {
@@ -815,6 +878,7 @@
   color: var(--color-ink-secondary);
 }
 .hv2-score b { font-weight: 600; color: var(--color-ink); }
+.hv2-days__more { margin-top: 18px; }
 
 /* ─── The idea (band) ─── */
 .hv2-band {

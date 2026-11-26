@@ -22,6 +22,10 @@ const FAQ: { q: string; a: string }[] = [
     a: "Yes, through Apple Health, where your Apple Watch stores sleep, heart rate, heart rate variability and activity. Merios reads that data, read-only, and shows it next to your blood work so you can see what moved together.",
   },
   {
+    q: "Do I need an extra device?",
+    a: "No. Merios reads what your iPhone and Apple Watch already record in Apple Health: sleep, heart rate, heart rate variability and activity. No band to rent, no ring to buy. Without an Apple Watch it still works with your iPhone's steps and walking, and with your lab reports.",
+  },
+  {
     q: "Is Merios a medical device?",
     a: "No. Merios is a preventive health platform. It helps you read and follow your own data; it does not diagnose, treat or replace your clinician. A result that worries you is one to discuss with your doctor.",
   },

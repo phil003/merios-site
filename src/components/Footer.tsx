@@ -8,6 +8,8 @@ const COLUMNS: { title: string; links: Link[] }[] = [
     // Tech / methodology persona — the "how it works under the hood" path.
     title: "Methodology",
     links: [
+      { label: "With your Apple Watch", href: "/apple-watch" },
+      { label: "With your blood test", href: "/bloodwork" },
       { label: "How it works", href: "/how-it-works" },
       { label: "The science", href: "/science" },
       { label: "Tools", href: "/tools" },

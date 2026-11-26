@@ -59,6 +59,7 @@ export default function PathHero({ pill, title, sub, cta, from, assure, facts, s
               width={780}
               height={1688}
               preload
+              fetchPriority="high"
               sizes="(min-width: 960px) 300px, 74vw"
             />
           </div>

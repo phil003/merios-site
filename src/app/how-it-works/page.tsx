@@ -52,7 +52,7 @@ const howToJsonLd = {
     {
       "@type": "HowToStep",
       name: "Connect",
-      text: "Stream your last 365 days from Apple Health, scan a lab report with Merios Plus, or enter markers manually. Merios meets your data where it already lives.",
+      text: "Stream your last 365 days from Apple Health, scan a lab report (your first one is read free), or enter markers manually. Merios meets your data where it already lives.",
       url: "https://merios.life/how-it-works#connect",
     },
     {

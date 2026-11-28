@@ -1,7 +1,8 @@
 import Image from "next/image";
+import { Arrow } from "./icons";
 import { keepHyphens } from "./text";
 
-/* Your days (Home2 v24, "03"): the year in 365 dots, one apricot blood-draw
+/* Your days (Home2 v24, "01" since the two doors: second on the page): the year in 365 dots, one apricot blood-draw
    day and 364 days Apple Health already counted; then the three rings, each
    opening its full screen of the app (2.2, example data): Sleep, Activity and
    Zen, with the question each one answers and four points from the app's own
@@ -42,7 +43,7 @@ type Screen = {
 };
 
 // Questions from the App Store 2.2 listing; points from the app's own texts.
-const SCREENS: Screen[] = [
+export const SCREENS: Screen[] = [
   {
     key: "sleep",
     label: "Sleep · Recovery",
@@ -97,15 +98,15 @@ export default function Days() {
   return (
     <section id="days" className="hv2-sec hv2-days" aria-labelledby="days-title">
       <div className="hv2-wrap">
-        <p className="hv2-eyebrow">03 · Your days</p>
+        <p className="hv2-eyebrow">01 · Your days</p>
         <div className="hv2-headrow">
           <h2 className="hv2-h2" id="days-title">
-            Your blood test sees 1 day. Your iPhone saw <em>the other 364.</em>
+            Your blood test sees one day. Your watch saw <em>the other 364.</em>
           </h2>
           <p className="hv2-lead">
             Steps, sleep, heart rate and HRV have counted all year. On day one,
             Merios imports your last 365 days and reads them as three rings,
-            every morning.
+            every morning. No extra device needed, and free, every day.
           </p>
         </div>
 
@@ -172,43 +173,56 @@ export default function Days() {
           </p>
         </div>
 
-        <div className="hv2-screens" data-rv="">
-          {SCREENS.map((s) => (
-            <article key={s.key} className="hv2-screen" aria-labelledby={`hv2-screen-${s.key}`}>
-              <p className="hv2-screen__k">
-                <span className="hv2-screen__dot" style={{ background: s.color }} aria-hidden="true" />
-                {s.label}
-              </p>
-              <h3 className="hv2-screen__q" id={`hv2-screen-${s.key}`}>
-                {s.question} <em>{s.questionEnd}</em>
-              </h3>
-              <figure className="hv2-screen__fig">
-                <Image
-                  src={s.img}
-                  alt={s.alt}
-                  width={780}
-                  height={1696}
-                  sizes="(max-width: 999px) 240px, 270px"
-                />
-                <figcaption>{s.caption}</figcaption>
-              </figure>
-              <ul className="hv2-screen__points">
-                {s.points.map(([lead, text]) => (
-                  <li key={lead}>
-                    <b>{lead}</b> {keepHyphens(text)}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
+        <RingScreens />
 
         <p className="hv2-score">
           <b>One score, four quarters.</b> Activity, Recovery and Zen, and the
           fourth is your blood. Higher is better; a low number is information,
           never a warning. Example data.
         </p>
+        <p className="hv2-days__more">
+          <a className="hv2-textlink" href="/apple-watch">
+            What Merios reads from your Apple Watch <Arrow width={16} />
+          </a>
+        </p>
       </div>
     </section>
+  );
+}
+
+/** The three rings, each with its full screen of the app (example data).
+ * Also used by /apple-watch. */
+export function RingScreens() {
+  return (
+    <div className="hv2-screens" data-rv="">
+      {SCREENS.map((s) => (
+        <article key={s.key} className="hv2-screen" aria-labelledby={`hv2-screen-${s.key}`}>
+          <p className="hv2-screen__k">
+            <span className="hv2-screen__dot" style={{ background: s.color }} aria-hidden="true" />
+            {s.label}
+          </p>
+          <h3 className="hv2-screen__q" id={`hv2-screen-${s.key}`}>
+            {s.question} <em>{s.questionEnd}</em>
+          </h3>
+          <figure className="hv2-screen__fig">
+            <Image
+              src={s.img}
+              alt={s.alt}
+              width={780}
+              height={1696}
+              sizes="(max-width: 999px) 240px, 270px"
+            />
+            <figcaption>{s.caption}</figcaption>
+          </figure>
+          <ul className="hv2-screen__points">
+            {s.points.map(([lead, text]) => (
+              <li key={lead}>
+                <b>{lead}</b> {keepHyphens(text)}
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
   );
 }

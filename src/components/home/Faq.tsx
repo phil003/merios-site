@@ -15,11 +15,15 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Can Merios read the blood test results I already have?",
-    a: "Yes. With Merios Plus you scan a PDF or a photo of a report from any lab. Merios extracts each marker with its unit and reference range, you confirm the values, and they join your timeline. Merios does not keep the scanned file; the AI service that reads it (OpenAI) may keep the request for up to 30 days for abuse monitoring, never for training.",
+    a: "Yes. You scan a PDF or a photo of a report from any lab: your first report is read free, and every report after it is part of Merios Plus. Merios extracts each marker with its unit and reference range, you confirm the values, and they join your timeline. Merios does not keep the scanned file; the AI service that reads it (OpenAI) may keep the request for up to 30 days for abuse monitoring, never for training.",
   },
   {
     q: "Does Merios work with Apple Watch?",
     a: "Yes, through Apple Health, where your Apple Watch stores sleep, heart rate, heart rate variability and activity. Merios reads that data, read-only, and shows it next to your blood work so you can see what moved together.",
+  },
+  {
+    q: "Do I need an extra device?",
+    a: "No. Merios reads what your iPhone and Apple Watch already record in Apple Health: sleep, heart rate, heart rate variability and activity. No band to rent, no ring to buy. Without an Apple Watch it still works with your iPhone's steps and walking, and with your lab reports.",
   },
   {
     q: "Is Merios a medical device?",
@@ -31,7 +35,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "How much does Merios cost?",
-    a: "The daily view is free for good. Merios Plus, which adds blood report scanning, blood trends, biological age and a monthly report, is a subscription with a free trial; current prices are on the pricing page.",
+    a: "The daily view is free for good. Your first lab report is scanned and read free too. Merios Plus, which adds every report after the first, blood trends, biological age and a monthly report, is a subscription with a free trial; current prices are on the pricing page.",
   },
 ];
 

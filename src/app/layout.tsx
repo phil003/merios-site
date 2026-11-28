@@ -8,6 +8,7 @@ import {
 } from "@/components/StructuredData";
 import LenisProvider from "@/components/providers/LenisProvider";
 import Navbar from "@/components/Navbar";
+import { GET_APP_SCRIPT } from "@/lib/getApp";
 import "./globals.css";
 
 // Open Sky type system — Figtree (display, UI and labels) and Newsreader
@@ -154,6 +155,9 @@ export default function RootLayout({
             __html: `(function(){var d=document.documentElement;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.setAttribute('data-anim','');var init=function(){var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){if(es[i].isIntersecting){es[i].target.classList.add('rv-in');io.unobserve(es[i].target);}}},{rootMargin:'0px 0px -8% 0px',threshold:0});var watch=function(root){var els=root.querySelectorAll?root.querySelectorAll('[data-rv]:not(.rv-in)'):[];for(var i=0;i<els.length;i++)io.observe(els[i]);};watch(document);new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var ns=ms[i].addedNodes;for(var j=0;j<ns.length;j++){var n=ns[j];if(n.nodeType===1){if(n.hasAttribute&&n.hasAttribute('data-rv')&&!n.classList.contains('rv-in'))io.observe(n);watch(n);}}}}).observe(document.body,{childList:true,subtree:true});};if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);}catch(e){d.removeAttribute('data-anim');}})();`,
           }}
         />
+        {/* "Get the app" on iPhone and iPad: a click on any link to
+            /early-access goes straight to the App Store (src/lib/getApp.ts). */}
+        <script dangerouslySetInnerHTML={{ __html: GET_APP_SCRIPT }} />
       </head>
       <body className="overflow-x-hidden">
         <LenisProvider>

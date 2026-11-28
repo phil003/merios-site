@@ -21,7 +21,7 @@ const STEPS: Step[] = [
   {
     key: "scan",
     title: "Scan any lab report.",
-    body: "A photo or a PDF, from any lab. Every marker is read, placed in its range and tracked. Most reports read in under a minute, and nothing is saved until you check it.",
+    body: "A photo or a PDF, from any lab. Every marker is read, placed in its range and tracked. Most reports read in under a minute, nothing is saved until you check it, and your first report is free.",
     facts: [],
     img: "/images/v2/screens/scan-check.jpg",
     alt: "Merios check screen after a scan: 42 values read, 2 to check before saving.",
@@ -59,7 +59,7 @@ export default function Scan() {
     <section id="scan" className="hv2-sec hv2-scan" aria-labelledby="scan-title">
       <div className="hv2-wrap hv2-scan__grid">
         <div className="hv2-scan__copy">
-          <p className="hv2-eyebrow">02 · Scan</p>
+          <p className="hv2-eyebrow">03 · Scan</p>
           <h2 className="hv2-h2" id="scan-title">
             Every report. <em>One place.</em>
           </h2>

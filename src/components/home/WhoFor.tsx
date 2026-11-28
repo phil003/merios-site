@@ -20,7 +20,7 @@ const FOR: [string, string][] = [
   ],
   [
     "You don't want another membership",
-    "No new blood draw and no testing plan to buy. The daily view is free; Merios Plus adds report scanning, blood trends and biological age.",
+    "No new blood draw and no testing plan to buy. The daily view and your first lab report are free; Merios Plus adds every report after it, blood trends and biological age.",
   ],
 ];
 

@@ -29,7 +29,7 @@ export default function Finale() {
           <h2 className="hv2-get__title" id="finale-title">
             Your health, <em>finally readable.</em>
           </h2>
-          <p className="hv2-get__sub">Free on iPhone. Merios Plus when your blood test lands.</p>
+          <p className="hv2-get__sub">Free on iPhone. Merios Plus when your next blood test lands.</p>
           <div className="hv2-get__row">
             <a
               className="btn btn-ink hv2-btn-lg"

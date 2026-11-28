@@ -54,6 +54,18 @@ export const FAQ_ENTRIES: FaqEntry[] = [
     q: "Who is Merios built for?",
     a: "People who already take their health seriously and want a precise, calm view of the signal inside their data. It assumes you've got labs, a wearable, or both — and you want more than a color-coded dashboard.",
   },
+  {
+    id: "do-i-need-an-extra-device",
+    group: "product",
+    q: "Do I need an extra device?",
+    a: "No. Merios reads what your Apple Watch and your iPhone already record in Apple Health: sleep, heart rate, heart rate variability, activity and workouts. No band to rent, no ring to buy. Without an Apple Watch, Merios still works with your iPhone's steps and walking, and with your lab reports.",
+  },
+  {
+    id: "garmin-oura-whoop",
+    group: "product",
+    q: "Does Merios work with Garmin, Oura or Whoop?",
+    a: "Merios reads Apple Health only; it does not connect to the Garmin, Oura or Whoop apps. If one of them writes sleep, heart rate or workouts to Apple Health, Merios sees only what it writes there, and we have not yet measured what each one shares. Merios is built and tested with the Apple Watch.",
+  },
 
   // ─── Science ──────────────────────────────────────────────────────────────
   {
@@ -100,7 +112,13 @@ export const FAQ_ENTRIES: FaqEntry[] = [
     id: "how-much-does-merios-cost",
     group: "pricing",
     q: "How much does Merios cost?",
-    a: "Merios is free to download, and the daily score is free for good. Merios Plus is $44 a year with a 3-day free trial on the annual plan, or a monthly and weekly option — you choose on the App Store, where the current price for your country is always shown. There are no ads and no ad-supported tier: Plus pays for the product, which keeps it independent by design.",
+    a: "Merios is free to download; the daily side and your first lab report are free for good. Merios Plus is $44 a year with a 3-day free trial on the annual plan, or a monthly and weekly option — you choose on the App Store, where the current price for your country is always shown. There are no ads and no ad-supported tier: Plus pays for the product, which keeps it independent by design.",
+  },
+  {
+    id: "is-the-daily-read-free",
+    group: "pricing",
+    q: "Is the daily read really free?",
+    a: "Yes, with no trial clock. The Apple Health import, Today, Sleep, Activity and Zen with their charts over 24 hours and 7 days, the morning check-in, the weekly challenge, Breathe and the journal are free for good, and so is your first lab report, scanned and read. Merios Plus adds every report after the first, biological age, your 7-day score, a full year of every daily line and a monthly report.",
   },
   {
     id: "is-there-a-trial",
@@ -112,7 +130,7 @@ export const FAQ_ENTRIES: FaqEntry[] = [
     id: "do-you-bill-by-test",
     group: "pricing",
     q: "Do you bill per blood test?",
-    a: "No. The subscription covers unlimited biomarker uploads, score recalculations, and historical analysis. You bring the labs; we do the rest.",
+    a: "No. Your first lab report is read free, and Merios Plus covers every report after it, with no charge per test. You bring the labs; Merios reads them.",
   },
 
   // ─── Support ──────────────────────────────────────────────────────────────

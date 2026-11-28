@@ -928,3 +928,14 @@ html[data-anim] .loopBlock:global(.rv-in) .loopArc {
     transition: none;
   }
 }
+
+/* The way in's own page, at the end of a Connect card's copy (two paths) */
+.cardMore {
+  display: inline-block;
+  padding-block: 10px 0;
+  font-weight: 600;
+  color: var(--color-link);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.cardMore:hover { color: var(--color-ink); text-decoration: underline; }

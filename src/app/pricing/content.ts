@@ -45,12 +45,12 @@ export const PLAN_SHEET = {
     name: "Merios",
     price: "Free",
     note: "for good",
-    lead: "The daily side of the app.",
+    lead: "The daily side of the app, and your first lab report.",
     features: [
-      "Your daily Merios Score",
-      "The Activity, Recovery and Zen pillars",
-      "The live monitor, the journal and cycle logging",
-      "Blood markers entered by hand, each in its range",
+      "Today, Sleep, Activity and Zen, every day",
+      "Your first lab report, scanned and read",
+      "Every value in its range, and markers by hand",
+      "Morning check-in, weekly challenge, Breathe and journal",
       "Reports already written stay readable",
     ],
     screen: {
@@ -64,10 +64,10 @@ export const PLAN_SHEET = {
     trialElsewhere: "Trial on annual only",
     includes: "Everything in Merios, plus:",
     features: [
-      "Lab report scans, from a PDF or a photo",
-      "Blood in depth: trends, history and systems",
+      "Every lab report after the first, from a PDF or a photo",
+      "Blood in depth: each value next to its last, trends and systems",
       "Your PhenoAge biological age",
-      "Insights and the monthly report",
+      "Your 7-day score, the patterns in your days and the monthly report",
     ],
     screen: {
       src: "/images/v2/screens/blood-panel.jpg",
@@ -150,4 +150,66 @@ export const PRICE_CHART = {
   ] satisfies readonly ChartRow[],
   caption:
     "List prices in US dollars, as checked on Nov 24, 2026. The scale runs from $0 to $1,400.",
+} as const;
+
+// ─── The watch side (two-paths P1, 26/11/2026) ────────────────────────────
+// What a morning read of recovery and sleep costs with each option. Prices
+// read at the source on Nov 26, 2026 (US, before tax); re-read them, and the
+// date in `caption`, whenever this block is edited.
+
+export type WatchRow = {
+  name: string;
+  what: string;
+  price: string;
+  note: string;
+  merios?: boolean;
+  sources?: readonly { label: string; href: string }[];
+};
+
+export const WATCH_COMPARE = {
+  eyebrow: "The watch side",
+  title: "Recovery and sleep,",
+  titleEm: "without new hardware",
+  lead: "If what you want is a morning read of your recovery, sleep and stress, here is what each option asks you to buy. Merios reads the Apple Watch you already wear.",
+  rows: [
+    {
+      name: "Merios",
+      what: "The Apple Watch you already wear",
+      price: "$0",
+      note: "The daily side is free, for good. Merios Plus, $44 a year, is for your blood tests over time.",
+      merios: true,
+    },
+    {
+      name: "Livity",
+      what: "Your watch, read through Apple Health",
+      price: "$99.99 a year",
+      note: "Free to start. Advanced scores and the AI coach are in Livity Pro, $99.99 a year on the US App Store.",
+      sources: [
+        { label: "App Store", href: "https://apps.apple.com/us/app/livity-sleep-health-tracker/id6498938838" },
+        { label: "livity-app.com", href: "https://livity-app.com/apple-health" },
+      ],
+    },
+    {
+      name: "WHOOP One",
+      what: "A WHOOP band, included with the membership",
+      price: "from $199 a year",
+      note: "The entry membership. WHOOP Peak starts at $239 a year.",
+      sources: [
+        { label: "whoop.com, One", href: "https://www.whoop.com/us/en/one/" },
+        { label: "whoop.com, Peak", href: "https://www.whoop.com/us/en/peak/" },
+      ],
+    },
+    {
+      name: "Oura Ring 5",
+      what: "A ring to buy, then a membership",
+      price: "from $299, + $69.99 a year",
+      note: "The ring is $299 to $399 depending on the finish. The membership, $5.99 a month or $69.99 a year, unlocks the full daily insights.",
+      sources: [
+        { label: "ouraring.com, rings", href: "https://ouraring.com/store/rings" },
+        { label: "ouraring.com, membership", href: "https://ouraring.com/membership" },
+      ],
+    },
+  ] satisfies readonly WatchRow[],
+  caption:
+    "US prices before tax, as listed on November 26, 2026. Sellers change their prices: their own page governs. WHOOP, Oura and Livity are trademarks of their owners.",
 } as const;

@@ -8,16 +8,16 @@ import { keepHyphens } from "./text";
    weekly plans also available. Prices in US dollars. */
 
 const FREE = [
-  "Your Merios Score and three rings, every morning",
+  "Three rings every morning: Activity, Recovery and Zen",
   "365 days imported from Apple Health, read only",
-  "Live monitor, journal and cycle",
-  "Any marker by hand, placed in its range",
+  "Morning check-in, Breathe, live monitor and journal",
+  "Your first lab report, scanned and read in its ranges",
 ];
 const PLUS = [
-  "Photo and PDF scans, every marker read and tracked",
+  "Every report after the first, next to the ones before",
   "Biological age, recomputed with every new report",
   "Links between your blood and your daily data",
-  "A monthly report, written from your own numbers",
+  "A monthly report, and a full year of every daily line",
 ];
 
 export default function Plans() {
@@ -27,11 +27,11 @@ export default function Plans() {
         <p className="hv2-eyebrow">06 · Free and Plus</p>
         <div className="hv2-headrow">
           <h2 className="hv2-h2" id="plans-title">
-            Start free. <em>Add Plus when your blood test lands.</em>
+            Start free. <em>Add Plus when your next blood test lands.</em>
           </h2>
           <p className="hv2-lead">
-            Your score, your rings and your year stay free for good. Plus reads
-            the half your watch cannot see.
+            Your rings, your mornings and your first lab report stay free for
+            good. Plus follows every report after it, next to your days.
           </p>
         </div>
 

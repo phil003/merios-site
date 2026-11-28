@@ -52,7 +52,7 @@ const howToJsonLd = {
     {
       "@type": "HowToStep",
       name: "Connect",
-      text: "Stream your last 365 days from Apple Health, scan a lab report with Merios Plus, or enter markers manually. Merios meets your data where it already lives.",
+      text: "Start with the Apple Watch you already wear, through Apple Health (your last 365 days, read only, no extra device), or with the blood test you already have (your first report is scanned free). Add the other when it comes, or enter any marker by hand.",
       url: "https://merios.life/how-it-works#connect",
     },
     {
@@ -76,23 +76,28 @@ type ConnectBlock = {
   title: string;
   copy: string;
   meta: string;
-  /** Part of Merios Plus (home "Free and Plus": photo and PDF scans). */
-  plus?: boolean;
+  /** A short tag beside the meta line ("First report free"). */
+  tag?: string;
+  /** The way in's own page (two paths, 2.2). */
+  more?: { label: string; href: string };
 };
 
 const CONNECT_BLOCKS: ConnectBlock[] = [
   {
     plate: "apple-health",
-    title: "Apple Health stream",
-    copy: "Your last 365 days of activity, sleep, resting heart rate and HRV flow in on first authorization. Merios keeps syncing in the background — nothing to maintain.",
+    title: "Your Apple Watch, through Apple Health",
+    copy: "Your last 365 days of sleep, heart rate, HRV and activity flow in on first authorization, read only, and keep syncing in the background. No extra device needed.",
     meta: "One tap · continuous",
+    tag: "Free, every day",
+    more: { label: "With your Apple Watch", href: "/apple-watch" },
   },
   {
     plate: "ocr",
-    title: "Lab report scan",
-    copy: "Photograph a report or upload its PDF. Each marker is read with its unit and date, and its reference range stays exactly as your lab printed it. Nothing joins your timeline until you check it.",
+    title: "Your blood test, scanned",
+    copy: "Photograph a report or upload its PDF, from any lab. Each marker is read with its unit and date, and its reference range stays exactly as your lab printed it. Nothing joins your timeline until you check it.",
     meta: "PDF · JPG · HEIC",
-    plus: true,
+    tag: "First report free",
+    more: { label: "With your blood test", href: "/bloodwork" },
   },
   {
     plate: "manual",
@@ -209,8 +214,9 @@ export default function HowItWorksPage() {
               className={`he ${styles.heroSub}`}
               style={{ "--he-d": "0.16s" } as CSSProperties}
             >
-              Connect every source, read one score, and see what changed
-              since your last test. Merios makes the loop between result and
+              Start with the Apple Watch you already wear or the blood test
+              you already have, read one score, and see what changed since
+              your last test. Merios makes the loop between result and
               response short — and obvious.
             </p>
 
@@ -235,7 +241,7 @@ export default function HowItWorksPage() {
                       Bring in the data <em>that already exists.</em>
                     </>
                   }
-                  lead="Three import paths — streaming, scanning, manual — so nothing about your health history is locked in a drawer or a provider silo."
+                  lead="Two ways in: the Apple Watch you already wear, or the blood test you already have. Start with either, add the other when it comes, and type in any marker by hand."
                 >
                   <ol className={styles.cardGrid}>
                     {CONNECT_BLOCKS.map((block, i) => (
@@ -243,10 +249,22 @@ export default function HowItWorksPage() {
                         <ConnectPlate variant={block.plate} />
                         <div className={styles.metaRow}>
                           <p className={styles.meta}>{block.meta}</p>
-                          {block.plus ? <span className={styles.plusTag}>Merios Plus</span> : null}
+                          {block.tag ? <span className={styles.plusTag}>{block.tag}</span> : null}
                         </div>
                         <h3 className={styles.cardTitle}>{block.title}</h3>
-                        <p className={styles.cardCopy}>{block.copy}</p>
+                        {/* The link sits inside the copy: the card is a
+                            four-row subgrid (plate · meta · title · copy). */}
+                        <p className={styles.cardCopy}>
+                          {block.copy}
+                          {block.more ? (
+                            <>
+                              {" "}
+                              <a href={block.more.href} className={styles.cardMore}>
+                                {block.more.label}&nbsp;<span aria-hidden>→</span>
+                              </a>
+                            </>
+                          ) : null}
+                        </p>
                       </li>
                     ))}
                   </ol>

@@ -1,0 +1,244 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   The two ways in (2.2, 26/11/2026): /apple-watch and /bloodwork. They build
+   on the homepage primitives (home.css, .hv2 scope: eyebrows, H2s, glass,
+   the three rings, plans, FAQ) and add only what a landing page needs: a dawn
+   masthead with one phone, glass cards, a "nothing to buy" row and the ink
+   closing block. One ink block per page (the closing), apricot once.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Masthead ─── */
+.pth-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: calc(env(safe-area-inset-top, 0px) + 78px + clamp(36px, 5vw, 80px)) var(--hv2-gutter) clamp(56px, 7vw, 96px);
+  background:
+    radial-gradient(110% 70% at 0% 0%, #AFC6F6 0%, rgb(175 198 246 / 0) 62%),
+    radial-gradient(80% 60% at 100% 0%, #FBD5C3 0%, rgb(251 213 195 / 0) 66%),
+    linear-gradient(180deg, #DCD8F6 0%, #EEF0FB 70%, #EEF0FB 100%);
+}
+.pth-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+@media (min-width: 960px) {
+  .pth-hero__grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 64px; }
+}
+.pth-hero__title {
+  margin-top: 24px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(44px, 5.6vw, 82px);
+  line-height: 0.96;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+.pth-hero__sub {
+  margin-top: 26px;
+  max-width: 560px;
+  font-size: clamp(18px, 1.5vw, 20px);
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+.pth-hero__ctas { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.pth-hero__assure { font-size: 14px; font-weight: 600; line-height: 1.45; color: var(--color-ink); }
+.pth-hero__facts {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pth-hero__facts li {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.5);
+  border: 1.5px solid rgb(255 255 255 / 0.85);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+/* The one phone (a real 2.2 screen, example data) */
+.pth-phone { position: relative; width: min(300px, 74vw); margin-inline: auto; }
+.pth-phone__frame {
+  position: relative;
+  border-radius: 46px;
+  padding: 10px;
+  background: rgb(255 255 255 / 0.55);
+  border: 1.5px solid rgb(255 255 255 / 0.9);
+  box-shadow: var(--hv2-shadow);
+}
+.pth-phone__frame img { display: block; width: 100%; height: auto; border-radius: 37px; }
+.pth-phone figcaption {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-tertiary);
+}
+
+/* ─── Glass cards (2 to 4 per row) ─── */
+.pth-cards {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+.pth-card {
+  padding: 26px 24px 28px;
+  border-radius: 28px;
+  background: rgb(255 255 255 / 0.55);
+  border: 1.5px solid #FFFFFF;
+  box-shadow: 0 18px 44px -30px rgb(36 48 110 / 0.35);
+}
+.pth-card__k {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-link);
+}
+.pth-card h3 { margin-top: 12px; font-size: 21px; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; }
+.pth-card p { margin-top: 10px; font-size: 16px; line-height: 1.55; color: var(--color-ink-secondary); }
+
+/* ─── Text + one screen, side by side ─── */
+.pth-split {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .pth-split { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 64px; }
+  .pth-split--flip > :first-child { order: 2; }
+}
+.pth-list { display: flex; flex-direction: column; gap: 18px; }
+.pth-list li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--color-ink-secondary);
+}
+.pth-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-zenith);
+}
+.pth-list b { font-weight: 600; color: var(--color-ink); }
+
+/* ─── Chips (blood systems) ─── */
+.pth-chips { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px; }
+.pth-chips li {
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid var(--color-grid);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+/* ─── "Nothing to buy": what each way of tracking needs ─── */
+.pth-need {
+  margin-top: 44px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+.pth-need > li {
+  padding: 22px 22px 24px;
+  border-radius: 24px;
+  background: rgb(255 255 255 / 0.45);
+  border: 1.5px dashed rgb(24 33 63 / 0.18);
+}
+.pth-need > li.is-merios {
+  background: #FFFFFF;
+  border: 1.5px solid #FFFFFF;
+  box-shadow: 0 18px 44px -28px rgb(36 48 110 / 0.4);
+}
+.pth-need h3 { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+.pth-need p { margin-top: 8px; font-size: 15px; line-height: 1.5; color: var(--color-ink-secondary); }
+.pth-need .is-merios h3 { color: var(--color-link); }
+.pth-fine { margin-top: 18px; font-size: 13px; line-height: 1.5; color: var(--color-ink-tertiary); }
+.pth-fine a { color: var(--color-link); text-decoration: underline; text-underline-offset: 2px; }
+
+/* ─── The bridge to the other way in ─── */
+.pth-bridge { background: #ECEAFB; }
+.pth-bridge__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px 64px;
+  align-items: end;
+  padding: clamp(28px, 4vw, 56px);
+  border-radius: 32px;
+  background: linear-gradient(135deg, #FFFFFF 0%, #F4F1FF 55%, #FDEDE4 100%);
+  box-shadow: var(--hv2-shadow);
+}
+@media (min-width: 900px) {
+  .pth-bridge__card { grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr); }
+}
+.pth-bridge__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(32px, 3.6vw, 52px);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.pth-bridge__body { margin-top: 18px; max-width: 560px; font-size: 17px; line-height: 1.55; color: var(--color-ink-secondary); }
+
+/* ─── Privacy row ─── */
+.pth-privacy { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.pth-privacy li {
+  padding: 20px 22px;
+  border-radius: 22px;
+  background: #FFFFFF;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-ink-secondary);
+}
+.pth-privacy b { display: block; margin-bottom: 4px; font-size: 16px; font-weight: 600; color: var(--color-ink); }
+.pth-links { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 4px 24px; }
+
+/* ─── Closing: the page's one ink block ─── */
+.pth-close { padding-top: 24px; padding-bottom: clamp(72px, 8vw, 104px); background: #ECEAFB; }
+.pth-close__card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px 48px;
+  align-items: center;
+  padding: clamp(32px, 5vw, 72px);
+  border-radius: 36px;
+}
+@media (min-width: 900px) {
+  .pth-close__card { grid-template-columns: minmax(0, 1fr) auto; }
+}
+.pth-close__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(36px, 4.4vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: #FFFFFF;
+  text-wrap: balance;
+}
+.pth-close__sub { margin-top: 18px; max-width: 520px; font-size: 18px; line-height: 1.5; color: rgb(255 255 255 / 0.82); }
+.pth-close__row { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.pth-close .hv2-qr { background: rgb(255 255 255 / 0.1); border-color: rgb(255 255 255 / 0.22); }
+.pth-close .hv2-qr p { color: rgb(255 255 255 / 0.86); }
+.pth-close :focus-visible { outline-color: var(--color-sky); }
+@media (max-width: 959px) {
+  .pth-close .hv2-qr { display: none; }
+}

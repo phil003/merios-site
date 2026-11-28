@@ -41,3 +41,24 @@ export function Check() {
     </svg>
   );
 }
+
+/** Two-paths doors: an Apple Watch-like case on its band (generic, no logo). */
+export function WatchGlyph({ size = 26 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden focusable="false">
+      <path d="M8.5 5.5l.8-3h5.4l.8 3M8.5 18.5l.8 3h5.4l.8-3" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+      <rect x="6" y="5.5" width="12" height="13" rx="3.4" fill="none" stroke="currentColor" strokeWidth="1.7" />
+      <path d="M12 9.2v3l2 1.3" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/** Two-paths doors: a lab report, a page of result lines (no drop: brand rule). */
+export function ReportGlyph({ size = 26 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden focusable="false">
+      <path d="M6.5 3h8l4 4v14h-12z" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+      <path d="M14.5 3v4h4M9.5 11.5h6M9.5 14.5h6M9.5 17.5h3.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+    </svg>
+  );
+}

@@ -811,3 +811,86 @@
     transition: none;
   }
 }
+
+/* ─── The watch side (two-paths P1) ─────────────────────────────────────── */
+.watch {
+  padding: 0 0 clamp(64px, 8vw, 96px);
+}
+.watchLead {
+  margin: 18px 0 0;
+  max-width: 620px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--color-ink-secondary);
+}
+.watchGrid {
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 14px;
+}
+.watchCard {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 22px 22px;
+  border-radius: 26px;
+  background: rgb(255 255 255 / 0.5);
+  border: 1.5px dashed rgb(24 33 63 / 0.16);
+}
+.watchMerios {
+  background: #ffffff;
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 24px 56px -36px rgb(36 48 110 / 0.5);
+}
+.watchName {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-secondary);
+}
+.watchMerios .watchName { color: var(--color-link); }
+.watchPrice {
+  margin: 12px 0 0;
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--color-ink);
+}
+.watchWhat {
+  margin: 10px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-ink);
+}
+.watchNote {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-ink-secondary);
+}
+.watchSources {
+  margin: auto 0 0;
+  padding-top: 14px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-ink-tertiary);
+}
+.watchSources a,
+.watchCaption a {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.watchCaption {
+  margin: 18px 0 0;
+  max-width: 760px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--color-ink-tertiary);
+}

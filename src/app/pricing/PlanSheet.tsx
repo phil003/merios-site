@@ -12,10 +12,10 @@ import s from "./pricing.module.css";
  * drawn as three cards: Free (glass, Today screen), Plus (the ink card, blood
  * panel screen) and Blood work (dashed, scan check screen). Explicit table
  * roles keep the semantics when CSS turns rows into cards. The server render
- * is the annual plan, so the static HTML reads "Merios Plus · $69 / year".
+ * is the annual plan, so the static HTML reads "Merios Plus · $44 / year".
  */
 
-/** Cents → "$69" or "$12.99". */
+/** Cents → "$44" or "$12.99". */
 function usd(cents: number): string {
   return cents % 100 === 0 ? `$${cents / 100}` : `$${(cents / 100).toFixed(2)}`;
 }

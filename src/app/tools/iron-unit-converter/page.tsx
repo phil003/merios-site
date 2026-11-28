@@ -346,7 +346,7 @@ export default function Page() {
                 Already have your bloodwork?{" "}
                 <a href="https://apps.apple.com/app/merios/id6760352598?pt=128637372&ct=web-iron-unit-converter&mt=8">Merios</a>{" "}
                 reads it next to your Apple Watch data, so a ferritin trend sits beside the training load, sleep and
-                resting heart rate around it. Your first lab report is read free; every report after it is part of Merios Plus ($69/year, 3-day free
+                resting heart rate around it. Your first lab report is read free; every report after it is part of Merios Plus ($44/year, 3-day free
                 trial on the annual plan); the Daily is free. iPhone, iOS 15.1 or later.
               </p>
             </div>

@@ -96,7 +96,7 @@ export function WebApplicationSchema() {
       {
         "@type": "Offer",
         name: "Merios Plus",
-        price: "69.00",
+        price: "44.00",
         priceCurrency: "USD",
         availability: "https://schema.org/InStock",
         url: "https://apps.apple.com/app/merios/id6760352598",

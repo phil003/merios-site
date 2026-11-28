@@ -4,7 +4,7 @@ import { keepHyphens } from "./text";
 /* Free and Plus (Home2 v24, "06"): a glass card and the frame's one ink block.
    The one place on the page that says what is free and what is Plus. Facts
    as of the App Store listing: the daily side is free for good; Merios Plus is
-   $69 a year with a 3-day free trial on the annual plan, with monthly and
+   $44 a year with a 3-day free trial on the annual plan, with monthly and
    weekly plans also available. Prices in US dollars. */
 
 const FREE = [
@@ -59,7 +59,7 @@ export default function Plans() {
           <article className="hv2-plan hv2-plan--plus">
             <h3 className="hv2-plan__name">Merios Plus</h3>
             <p className="hv2-plan__price">
-              <b>$69</b>
+              <b>$44</b>
               <span>a year</span>
             </p>
             <p className="hv2-plan__note">

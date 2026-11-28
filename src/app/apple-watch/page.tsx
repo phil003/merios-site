@@ -212,7 +212,7 @@ export default function AppleWatchPage() {
               <article className="hv2-plan hv2-plan--free">
                 <h3 className="hv2-plan__name">Merios Plus, if you want more</h3>
                 <p className="hv2-plan__note">
-                  $69 a year, with a 3-day free trial on the annual plan.
+                  $44 a year, with a 3-day free trial on the annual plan.
                 </p>
                 <ul>
                   {PLUS.map((f) => (

@@ -5,7 +5,7 @@
  * Open Sky port, Nov 25, 2026): the table rows became the three plan cards,
  * the comparison paragraph became the chart. Prices are held in cents so the
  * toggle's equivalents are computed, not typed. When the price changes, edit
- * BILLING, the Merios row of PRICE_CHART, and every "$69" in page.tsx (H1,
+ * BILLING, the Merios row of PRICE_CHART, and every "$44" in page.tsx (H1,
  * prose, FAQ, metadata, JSON-LD).
  */
 
@@ -21,7 +21,7 @@ export type Billing = {
 export const BILLING_ORDER: readonly BillingId[] = ["annual", "monthly", "weekly"];
 
 export const BILLING: Record<BillingId, Billing> = {
-  annual: { label: "Annual", cents: 6900, per: "/ year" },
+  annual: { label: "Annual", cents: 4400, per: "/ year" },
   monthly: { label: "Monthly", cents: 1299, per: "/ month" },
   weekly: { label: "Weekly", cents: 499, per: "/ week" },
 };
@@ -123,10 +123,10 @@ export const PRICE_CHART = {
   rows: [
     {
       name: "Merios Plus",
-      note: "$69 a year, + $0 to ~$300 for your own panel",
+      note: "$44 a year, + $0 to ~$300 for your own panel",
       marks: [
-        { kind: "reads", from: 0, to: 69 },
-        { kind: "ownPanel", from: 69, to: 369 },
+        { kind: "reads", from: 0, to: 44 },
+        { kind: "ownPanel", from: 44, to: 344 },
       ],
     },
     {
@@ -176,7 +176,7 @@ export const WATCH_COMPARE = {
       name: "Merios",
       what: "The Apple Watch you already wear",
       price: "$0",
-      note: "The daily side is free, for good. Merios Plus, $69 a year, is for your blood tests over time.",
+      note: "The daily side is free, for good. Merios Plus, $44 a year, is for your blood tests over time.",
       merios: true,
     },
     {

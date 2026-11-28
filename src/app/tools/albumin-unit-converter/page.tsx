@@ -255,8 +255,8 @@ export default function Page() {
               </p>
               <p>
                 Already have your bloodwork? <a href={APP_STORE}>Merios</a> reads your lab reports next to your Apple
-                Health and Apple Watch data, across 160+ biomarkers. The lab-report scan is part of Merios Plus
-                ($44/year); the Daily is free. iPhone, iOS 15.1 or later.
+                Health and Apple Watch data, across 160+ biomarkers. Your first lab report is read free; every report
+                after it is part of Merios Plus ($69/year); the Daily is free. iPhone, iOS 15.1 or later.
               </p>
             </div>
 

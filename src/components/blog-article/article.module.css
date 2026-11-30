@@ -1103,6 +1103,46 @@ details[open] > summary .sign::after {
   background: #FFFFFF;
   color: var(--color-ink);
 }
+/* Cards, chips, steps, callouts and notes inside the ink block take the
+   dark-surface glass (.glass), so the block's white text stays readable */
+.prose :global(.editorial-prose) div.inkBlock ul.listCards > li,
+.prose :global(.editorial-prose) div.inkBlock ul.listChips > li,
+.prose :global(.editorial-prose) div.inkBlock ol.listSteps > li,
+.prose :global(.editorial-prose) div.inkBlock p.callout,
+.prose :global(.editorial-prose) div.inkBlock blockquote.note {
+  background: rgb(255 255 255 / 0.08);
+  border: 1.5px solid rgb(255 255 255 / 0.2);
+  box-shadow: none;
+  color: rgb(255 255 255 / 0.86);
+}
+.prose :global(.editorial-prose) div.inkBlock ul.listCards > li > strong:first-child,
+.prose :global(.editorial-prose) div.inkBlock p.callout > strong:first-child {
+  color: #FFFFFF;
+}
+.prose :global(.editorial-prose) div.inkBlock ol.listSteps > li::before {
+  color: var(--color-sky, #A8C2F4);
+}
+.prose :global(.editorial-prose) div.inkBlock ul.listLinks,
+.prose :global(.editorial-prose) div.inkBlock ul.listLinks > li {
+  border-color: rgb(255 255 255 / 0.16);
+}
+.prose :global(.editorial-prose) div.inkBlock ul.listLinks > li > a {
+  color: var(--color-lavender, #C9C0F6);
+}
+.prose :global(.editorial-prose) div.inkBlock ul.listLinks > li > a:hover {
+  color: #FFFFFF;
+}
+.prose :global(.editorial-prose) div.inkBlock ul.listLinks > li > a::after {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A8C2F4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12h14'/><path d='M13 6l6 6-6 6'/></svg>");
+}
+/* A table stays a white plate: its bold text and links go back to ink */
+.prose :global(.editorial-prose) div.inkBlock div.tableWrap strong {
+  color: var(--color-ink);
+}
+.prose :global(.editorial-prose) div.inkBlock div.tableWrap a,
+.prose :global(.editorial-prose) div.inkBlock div.tableWrap sup.cite a {
+  color: var(--color-link, #3550A8);
+}
 .page .inkBlock :focus-visible {
   outline-color: var(--color-sky, #A8C2F4);
 }

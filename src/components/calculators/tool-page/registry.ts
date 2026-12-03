@@ -285,7 +285,7 @@ export const TOOLS: Tool[] = [
     inputs: "1 input",
     plate: "1 nmol/L = 28.84 ng/dL",
     plateSub: "total testosterone",
-    related: ["free-testosterone-calculator", "dhea-unit-converter", "vitamin-d-unit-converter"],
+    related: ["free-testosterone-calculator", "dhea-unit-converter", "progesterone-unit-converter"],
   },
   {
     slug: "lpa-unit-converter",
@@ -333,7 +333,7 @@ export const TOOLS: Tool[] = [
     inputs: "1 input",
     plate: "1 µg/dL = 0.02714 µmol/L",
     plateSub: "DHEA-S",
-    related: ["testosterone-unit-converter", "free-testosterone-calculator", "vitamin-d-unit-converter"],
+    related: ["testosterone-unit-converter", "free-testosterone-calculator", "progesterone-unit-converter"],
   },
   {
     // Has had its own page since launch; the v2 hub lists it (it was missing).
@@ -372,6 +372,18 @@ export const TOOLS: Tool[] = [
     plate: "1 g/dL = 10 g/L",
     plateSub: "UniProt P02768 · 150.5 µmol/L",
     related: ["phenoage-calculator", "corrected-calcium-calculator", "free-testosterone-calculator"],
+  },
+  {
+    slug: "progesterone-unit-converter",
+    topic: "Unit converters",
+    eyebrow: "Progesterone Units",
+    title: "Progesterone Unit Converter",
+    description:
+      "Progesterone between ng/mL and nmol/L with the 3.18 factor, plus ng/dL and pmol/L, cycle-phase and pregnancy ranges, and why the day-21 test depends on the day.",
+    inputs: "1 input",
+    plate: "1 ng/mL = 3.18 nmol/L",
+    plateSub: "serum progesterone",
+    related: ["testosterone-unit-converter", "dhea-unit-converter", "free-androgen-index-calculator"],
   },
 ];
 

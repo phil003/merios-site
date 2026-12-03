@@ -248,7 +248,9 @@ export default function Page() {
                 DHEA has a molar mass of 288.4 g/mol, the same as testosterone, so the factors are the same: 1 ng/mL
                 is 3.467 nmol/L and 1 ng/dL is 0.03467 nmol/L. Mayo Clinic Laboratories reports DHEA in ng/mL;
                 Labcorp&apos;s table lists it in ng/dL. For testosterone itself, use the{" "}
-                <Link href="/tools/testosterone-unit-converter">testosterone unit converter</Link>.
+                <Link href="/tools/testosterone-unit-converter">testosterone unit converter</Link>; for progesterone,
+                whose molar mass gives a factor of 3.18, use the{" "}
+                <Link href="/tools/progesterone-unit-converter">progesterone unit converter</Link>.
               </p>
               <div className={t.tableWrap} data-rv="">
                 <table className={t.table}>

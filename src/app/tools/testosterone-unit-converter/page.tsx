@@ -205,7 +205,9 @@ export default function Page() {
                 Society and the American Urological Association ask for at least two early-morning measurements, along
                 with symptoms, before calling testosterone low. What a level around 400 means in practice is covered in{" "}
                 <Link href="/blog/testosterone-400-normal">testosterone at 400 ng/dL</Link>, and how ranges shift with
-                age in <Link href="/blog/testosterone-levels-by-age">testosterone levels by age</Link>.
+                age in <Link href="/blog/testosterone-levels-by-age">testosterone levels by age</Link>. Progesterone,
+                often on the same hormone panel, uses a different factor (1 ng/mL is 3.18 nmol/L); the{" "}
+                <Link href="/tools/progesterone-unit-converter">progesterone unit converter</Link> handles it.
               </p>
             </div>
 

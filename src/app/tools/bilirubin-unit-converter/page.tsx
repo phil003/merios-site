@@ -9,15 +9,17 @@ import BilirubinConverter from "@/components/calculators/BilirubinConverter";
 import { BreadcrumbSchema, FAQPageSchema } from "@/components/StructuredData";
 import t from "../tools.module.css";
 
-const TITLE = "Bilirubin Conversion: µmol/L to mg/dL, Factor 17.1";
+const TITLE = "Bilirubin Conversion: µmol/L to mg/dL (17.1)";
 const DESCRIPTION =
-  "Bilirubin conversion factor: 1 mg/dL = 17.1 µmol/L. Divide µmol/L by 17.1 for mg/dL (20.5 µmol/L = 1.2 mg/dL). Free converter for total and direct bilirubin.";
+  "1 mg/dL bilirubin = 17.1 micromol/L (µmol/L, umol/L). Divide by 17.1 to get mg/dL: 20.5 µmol/L = 1.2 mg/dL. Free bilirubin converter, total and direct.";
 const URL = "https://merios.life/tools/bilirubin-unit-converter";
+const APP_STORE = "https://apps.apple.com/app/merios/id6760352598?pt=128637372&ct=web-bilirubin-unit-converter&mt=8";
 
 const FAQ_ITEMS = [
   { q: "What is the bilirubin conversion factor?", a: "17.1. One mg/dL of bilirubin equals 17.1 µmol/L (17.104 exactly, from its molar mass of 584.66 g/mol). Multiply mg/dL by 17.1 to get µmol/L, divide µmol/L by 17.1 to get mg/dL. The factor is the same for total, direct and indirect bilirubin." },
   { q: "How do you convert bilirubin from mg/dL to µmol/L?", a: "Multiply by 17.1. A total bilirubin of 1.2 mg/dL is 20.5 µmol/L, and 2 mg/dL is 34.2 µmol/L. The factor comes from the molar mass of bilirubin, 584.66 g/mol, which gives 17.104 µmol/L per mg/dL. Most labs and references round it to 17.1." },
-  { q: "How do you convert bilirubin from µmol/L to mg/dL?", a: "Divide by 17.1, or multiply by 0.0585. A level of 17 µmol/L is 0.99 mg/dL, 34 µmol/L is 1.99 mg/dL and 51 µmol/L is 2.98 mg/dL. Dividing by 17 in your head gets you within about one percent." },
+  { q: "How do you convert bilirubin from µmol/L (micromol/L, umol/L) to mg/dL?", a: "Divide by 17.1, or multiply by 0.0585. A level of 17 µmol/L is 0.99 mg/dL, 34 µmol/L is 1.99 mg/dL and 51 µmol/L is 2.98 mg/dL. Dividing by 17 in your head gets you within about one percent. µmol/L, micromol/L and umol/L are the same unit, written three ways on lab reports." },
+  { q: "How do you convert bilirubin from mg/dL to mmol/L?", a: "Multiply by 0.0171: 1 mg/dL is 0.0171 mmol/L, and 1.2 mg/dL is 0.0205 mmol/L. Bilirubin is almost never reported in mmol/L, though. Labs use µmol/L (1 mg/dL = 17.1 µmol/L), and a report that says mmol/L next to a bilirubin of 10 to 20 may be a mislabeled µmol/L. Check the reference range printed beside the result, or ask your lab." },
   { q: "Is 20 µmol/L bilirubin normal?", a: "For total bilirubin in an adult, usually yes. 20 µmol/L is 1.17 mg/dL, and MedlinePlus lists a normal total bilirubin of 0.1 to 1.2 mg/dL, or 1.71 to 20.5 µmol/L. The range on your own report is the one that applies." },
   { q: "What bilirubin level causes jaundice?", a: "MedlinePlus notes that a blood bilirubin level of about 2.0 mg/dL (34 µmol/L) can cause jaundice, the yellowing of the skin and the whites of the eyes. It becomes more obvious as the level rises. Jaundice is a sign, not a diagnosis, and a new yellow tint is worth raising with a clinician promptly." },
   { q: "Is the conversion factor different for direct and total bilirubin?", a: "No. Direct (conjugated), indirect (unconjugated) and total bilirubin all convert with the same factor, 17.1, because the molecule being counted is the same. What differs is the reference range: MedlinePlus lists direct bilirubin as less than 0.3 mg/dL, or less than 5.1 µmol/L." },
@@ -115,7 +117,7 @@ export default function Page() {
           eyebrow="Bilirubin — mg/dL and µmol/L"
           title="Bilirubin conversion:"
           em="µmol/L to mg/dL"
-          subline="Conversion factor 17.1: divide µmol/L by 17.1 to get mg/dL, multiply mg/dL by 17.1 to get µmol/L. 20.5 µmol/L is 1.2 mg/dL, the same result on two reports. Works for total and direct bilirubin."
+          subline="µmol/L, micromol/L and umol/L are the same unit, the three spellings on lab reports. Bilirubin is not normally reported in mmol/L (1 mg/dL = 0.0171 mmol/L), so a chart that says mmol/L may be µmol/L mislabeled. Divide µmol/L by 17.1 for mg/dL, multiply mg/dL by 17.1. 20.5 µmol/L is 1.2 mg/dL."
         />
 
         <div className={t.wrap}>
@@ -162,10 +164,11 @@ export default function Page() {
                 </table>
               </div>
 
-              <h2>µmol/L to mg/dL: the same table in reverse</h2>
+              <h2>Bilirubin micromol/L to mg/dL (µmol/L, umol/L)</h2>
               <p>
                 If your lab is in the UK, Europe, Australia or much of Asia, your report is in µmol/L, while most articles
-                written in the US quote mg/dL. This is the direction you need to read one against the other.
+                written in the US quote mg/dL. This is the direction you need to read one against the other. Micromol/L, µmol/L
+                and umol/L are the same unit, so divide any of them by 17.1.
               </p>
               <div className={t.tableWrap} data-rv="">
                 <table className={`${t.table} ${t.tableRange}`}>
@@ -241,6 +244,11 @@ export default function Page() {
                 and the table at the bottom of the{" "}
                 <Link href="/tools/lpa-unit-converter">Lp(a) converter</Link> lists factors for glucose, triglycerides,
                 creatinine and more.
+              </p>
+              <p>
+                Already have your bloodwork? <a href={APP_STORE}>Merios</a> reads your lab reports next to your Apple
+                Health and Apple Watch data, across 160+ biomarkers. Your first lab report is read free; every report
+                after it is part of Merios Plus ($44/year); the Daily is free. iPhone, iOS 15.1 or later.
               </p>
             </div>
 

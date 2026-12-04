@@ -9,20 +9,19 @@ import CreatinineConverter from "@/components/calculators/CreatinineConverter";
 import { BreadcrumbSchema, FAQPageSchema } from "@/components/StructuredData";
 import t from "../tools.module.css";
 
-const TITLE = "Creatinine Unit Converter: µmol/L to mg/dL (88.4)";
+const TITLE = "Creatinine Conversion: µmol/L to mg/dL (88.4)";
 const NAME = "Creatinine Unit Converter";
 const DESCRIPTION =
-  "Creatinine conversion factor: 1 mg/dL = 88.4 µmol/L. Divide µmol/L by 88.4 for mg/dL (80 µmol/L = 0.90 mg/dL). Free converter, 0.5-5.0 chart and US/SI ranges.";
+  "Creatinine conversion: divide µmol/L (micromol/L, umol/L) by 88.4 for mg/dL, so 124 µmol/L = 1.40 mg/dL. mmol/L = µmol/L ÷ 1,000. Free converter and chart.";
 const URL = "https://merios.life/tools/creatinine-unit-converter";
 
 const FAQ_ITEMS = [
-  { q: "What is the creatinine conversion factor?", a: "88.4. One mg/dL of creatinine equals 88.4 µmol/L, from its molar mass of 113.12 g/mol. Multiply mg/dL by 88.4 to get µmol/L, or divide µmol/L by 88.4 (the same as multiplying by 0.0113) to get mg/dL. For mmol/L, divide µmol/L by 1,000." },
-  { q: "How do you convert creatinine from µmol/L to mg/dL?", a: "Divide by 88.4. A creatinine of 80 µmol/L is 0.90 mg/dL, 100 µmol/L is 1.13 mg/dL and 150 µmol/L is 1.70 mg/dL. A quick check in your head: 88 µmol/L is almost exactly 1.0 mg/dL." },
-  { q: "How do you convert creatinine from mmol/L to mg/dL?", a: "Multiply by 1,000 to get µmol/L, then divide by 88.4. In one step, multiply mmol/L by 11.31. A result of 0.08 mmol/L is 80 µmol/L, or 0.90 mg/dL. mmol/L and µmol/L are the same scale, a factor of 1,000 apart, so 0.08 mmol/L is not 0.08 mg/dL." },
-  { q: "Is there a creatinine conversion chart?", a: "Yes, the chart on this page lists 0.5 to 5.0 mg/dL with the matching µmol/L and mmol/L values, and a reverse table from µmol/L. The values people check most often: 0.7 mg/dL is 62 µmol/L, 1.0 mg/dL is 88 µmol/L, 1.2 mg/dL is 106 µmol/L, 1.5 mg/dL is 133 µmol/L and 2.0 mg/dL is 177 µmol/L." },
+  { q: "What is the creatinine conversion factor?", a: "88.4. One mg/dL of creatinine equals 88.4 µmol/L, from its molar mass of 113.12 g/mol. Multiply mg/dL by 88.4 to get µmol/L, or divide µmol/L by 88.4 to get mg/dL. For mmol/L, divide µmol/L by 1,000." },
+  { q: "How do I convert creatinine from µmol/L to mg/dL?", a: "Divide the µmol/L (micromol/L, umol/L) value by 88.4. For example, 80 µmol/L is 0.90 mg/dL, 100 µmol/L is 1.13 mg/dL and 150 µmol/L is 1.70 mg/dL. A quick check: 88 µmol/L is almost exactly 1.0 mg/dL." },
+  { q: "What is 124 µmol/L creatinine in mg/dL?", a: "124 ÷ 88.4 = 1.40 mg/dL. In mmol/L the same value is 0.124. Whether that is within range depends on your lab's reference interval, sex, age and muscle mass." },
+  { q: "How do I convert creatinine mg/dL to mmol/L?", a: "Multiply mg/dL by 88.4 to get µmol/L, then divide by 1,000. In one step, multiply mg/dL by 0.0884. For example, 1.0 mg/dL is 88.4 µmol/L, or 0.0884 mmol/L; 1.4 mg/dL is about 124 µmol/L, or 0.124 mmol/L." },
   { q: "Does creatine affect creatinine?", a: "It can. Creatine breaks down into creatinine, so creatine supplements may raise serum creatinine without any change in actual kidney function, according to a 2023 review in Nutrients. Mayo Clinic notes you may be asked to stop creatine before the test. Tell your clinician if you take it, especially if your result is above range." },
 ];
-
 // Mayo Clinic adult reference intervals used for the "Where that sits" column.
 // Women 0.59–1.04 mg/dL, men 0.74–1.35 mg/dL. µmol/L rounded to whole numbers.
 const MG_ROWS: [string, string, string, string][] = [
@@ -44,6 +43,19 @@ const MG_ROWS: [string, string, string, string][] = [
   ["3.5 mg/dL", "309 µmol/L", "0.309 mmol/L", "Above both adult ranges"],
   ["4.0 mg/dL", "354 µmol/L", "0.354 mmol/L", "Above both adult ranges"],
   ["5.0 mg/dL", "442 µmol/L", "0.442 mmol/L", "Above both adult ranges"],
+];
+
+// Worked examples: mg/dL = µmol/L / 88.4 (two decimals); mmol/L = µmol/L / 1,000.
+const EXAMPLE_ROWS: [string, string, string][] = [
+  ["53 µmol/L", "0.60 mg/dL", "0.053 mmol/L"],
+  ["62 µmol/L", "0.70 mg/dL", "0.062 mmol/L"],
+  ["71 µmol/L", "0.80 mg/dL", "0.071 mmol/L"],
+  ["80 µmol/L", "0.90 mg/dL", "0.080 mmol/L"],
+  ["88 µmol/L", "1.00 mg/dL", "0.088 mmol/L"],
+  ["106 µmol/L", "1.20 mg/dL", "0.106 mmol/L"],
+  ["124 µmol/L", "1.40 mg/dL", "0.124 mmol/L"],
+  ["150 µmol/L", "1.70 mg/dL", "0.150 mmol/L"],
+  ["177 µmol/L", "2.00 mg/dL", "0.177 mmol/L"],
 ];
 
 // µmol/L -> mg/dL (divide by 88.4), two decimals.
@@ -129,10 +141,10 @@ export default function Page() {
       <main className={t.main}>
         <ToolHero
           slug="creatinine-unit-converter"
-          eyebrow="Creatinine — µmol/L, mg/dL and mmol/L"
-          title="Creatinine"
-          em="Unit Converter"
-          subline="Conversion factor 88.4: divide µmol/L by 88.4 to get mg/dL, or multiply mg/dL by 88.4 for µmol/L. 80 µmol/L is 0.90 mg/dL. Works in any direction, with the adult range for women and men."
+          eyebrow="Creatinine conversion — µmol/L, mg/dL and mmol/L"
+          title="Creatinine conversion:"
+          em="µmol/L (micromol/L, umol/L) to mg/dL and mmol/L"
+          subline="Conversion factor 88.4: divide µmol/L by 88.4 to get mg/dL, or multiply mg/dL by 88.4 for µmol/L. 124 µmol/L is 1.40 mg/dL. Works in any direction, with the adult range for women and men."
         />
 
         <div className={t.wrap}>
@@ -148,6 +160,34 @@ export default function Page() {
                 table. For mmol/L, move the decimal point three places: 88 µmol/L is 0.088 mmol/L, and in one step
                 mmol/L × 11.31 gives mg/dL.
               </p>
+
+              <h2>Creatinine micromol/L to mg/dL: worked examples</h2>
+              <p>
+                To convert creatinine from µmol/L (micromol/L, umol/L) to mg/dL, divide by 88.4. A result of 124
+                µmol/L is 124 ÷ 88.4 = 1.40 mg/dL, or 0.124 mmol/L. Going the other way, 1 mg/dL = 88.4 µmol/L and
+                mmol/L = µmol/L ÷ 1,000.
+              </p>
+              <div className={t.tableWrap} data-rv="">
+                <table className={t.table}>
+                  <caption className={`${t.caption} ${t.captionPlain}`}>Creatinine worked examples: µmol/L to mg/dL and mmol/L</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" className={t.colHead}>Creatinine in µmol/L</th>
+                      <th scope="col" className={t.colHead}>mg/dL (÷ 88.4)</th>
+                      <th scope="col" className={t.colHead}>mmol/L (÷ 1,000)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {EXAMPLE_ROWS.map(([from, mg, mmol]) => (
+                      <tr key={from}>
+                        <th scope="row" className={t.rowHead}>{from}</th>
+                        <td className={t.cell}>{mg}</td>
+                        <td className={t.cell}>{mmol}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
 
               <h2>Creatinine conversion chart: 0.5 to 5.0 mg/dL</h2>
               <p>
@@ -288,7 +328,7 @@ export default function Page() {
               </p>
               <p>
                 Already have your bloodwork?{" "}
-                <a href="https://apps.apple.com/app/merios/id6760352598?pt=128637372&ct=web-creatinine-converter&mt=8">Merios</a>{" "}
+                <a href="https://apps.apple.com/app/merios/id6760352598?pt=128637372&ct=web-creatinine-unit-converter&mt=8">Merios</a>{" "}
                 reads your lab reports next to your Apple Watch data, so a creatinine bump the morning after a long run
                 sits beside the workout that explains it. Your first lab report is read free; every report after it is part of Merios Plus ($44/year, 3-day
                 free trial on the annual plan); the Daily is free. iPhone, iOS 15.1 or later.

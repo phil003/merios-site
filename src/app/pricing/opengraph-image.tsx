@@ -8,12 +8,12 @@ import { renderOgCard, OG_SIZE } from "@/lib/og";
 
 export const size = OG_SIZE;
 export const contentType = "image/png";
-export const alt = "Merios pricing: free to download, Merios Plus is $44 a year.";
+export const alt = "Merios pricing: free to download, Merios Plus is $69 a year.";
 
 export default function OgImage() {
   return renderOgCard({
     eyebrow: "Pricing",
-    title: "Merios Plus is $44 a year.",
+    title: "Merios Plus is $69 a year.",
     meta: "Free to download · 3-day free trial",
   });
 }

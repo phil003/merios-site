@@ -95,7 +95,7 @@ const FAQ = [
   },
   {
     q: "What does Merios Plus add?",
-    a: "Every report after the first, each value next to its last reading, trends from panel to panel, biological age, the 4 weeks before each blood test, patterns in your own days and a monthly report. It is $44 a year with a 3-day free trial on the annual plan; monthly and weekly plans are also available.",
+    a: "Every report after the first, each value next to its last reading, trends from panel to panel, biological age, the 4 weeks before each blood test, patterns in your own days and a monthly report. It is $69 a year with a 3-day free trial on the annual plan; monthly and weekly plans are also available.",
   },
   {
     q: "What happens to the file I scan?",
@@ -261,7 +261,7 @@ export default function BloodworkPage() {
               <article className="hv2-plan hv2-plan--free">
                 <h3 className="hv2-plan__name">Merios Plus</h3>
                 <p className="hv2-plan__price">
-                  <b>$44</b>
+                  <b>$69</b>
                   <span>a year</span>
                 </p>
                 <p className="hv2-plan__note">

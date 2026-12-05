@@ -385,6 +385,18 @@ export const TOOLS: Tool[] = [
     plateSub: "serum progesterone",
     related: ["testosterone-unit-converter", "dhea-unit-converter", "free-androgen-index-calculator"],
   },
+  {
+    slug: "magnesium-unit-converter",
+    topic: "Unit converters",
+    eyebrow: "Magnesium Units",
+    title: "Magnesium Converter",
+    description:
+      "Serum magnesium between mg/dL, mmol/L and mEq/L, with tables in both directions, adult ranges in all three units, and what serum magnesium cannot show.",
+    inputs: "1 input",
+    plate: "1 mmol/L = 2.431 mg/dL",
+    plateSub: "serum magnesium · 2 mEq/L",
+    related: ["corrected-calcium-calculator", "mmol-to-mg-dl-converter", "anion-gap-calculator"],
+  },
 ];
 
 export function toolHref(tool: Tool): string {

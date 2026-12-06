@@ -19,7 +19,7 @@ const APP_STORE_LINK = "https://apps.apple.com/app/merios/id6760352598?pt=128637
 
 const TITLE = "Merios Pricing";
 const DESCRIPTION =
-  "Merios is free to download; the daily side and your first lab report are free. Merios Plus is $44/year with a 3-day free trial. Lab work is not included.";
+  "Merios is free to download; the daily side and your first lab report are free. Merios Plus is $69/year with a 3-day free trial. Lab work is not included.";
 
 /**
  * A real pricing page, restored.
@@ -52,7 +52,7 @@ const keepHyphens = (text: string) => text.replace(/(\w)-(\w)/g, "$1\u2011$2");
 const FAQ_ITEMS = [
   {
     q: "How much does Merios cost?",
-    a: "Merios is free to download from the App Store. Merios Plus is $44 a year, with a 3-day free trial on the annual plan; it is also sold at $12.99 a month and $4.99 a week. The App Store always shows the current price for your country, which is the figure that governs.",
+    a: "Merios is free to download from the App Store. Merios Plus is $69 a year, with a 3-day free trial on the annual plan; it is also sold at $12.99 a month and $4.99 a week. The App Store always shows the current price for your country, which is the figure that governs.",
   },
   {
     q: "Is there a free version of Merios?",
@@ -64,7 +64,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Does the price include blood tests?",
-    a: "No, and this is the most important thing to understand before comparing prices. Merios reads panels you already have; it does not sell or arrange blood draws. Your lab cost sits outside the $44: often $0 when your doctor orders the panel and insurance covers it, or roughly $60 to $300 for a direct-to-consumer panel. A service that bundles the draw, such as Function Health at $365 per year, is buying you something Merios does not provide.",
+    a: "No, and this is the most important thing to understand before comparing prices. Merios reads panels you already have; it does not sell or arrange blood draws. Your lab cost sits outside the $69: often $0 when your doctor orders the panel and insurance covers it, or roughly $60 to $300 for a direct-to-consumer panel. A service that bundles the draw, such as Function Health at $365 per year, is buying you something Merios does not provide.",
   },
   {
     q: "Is Merios available outside the United States?",
@@ -117,7 +117,7 @@ export default function PricingPage() {
       {
         "@type": "Offer",
         name: "Merios Plus",
-        price: "44.00",
+        price: "69.00",
         priceCurrency: "USD",
         availability: "https://schema.org/InStock",
         url: APP_STORE_URL,
@@ -125,7 +125,7 @@ export default function PricingPage() {
           "Every lab report after the first (the first is read free), blood in depth with biological age, the 7-day score and the monthly report. Billed yearly, with a 3-day free trial.",
         priceSpecification: {
           "@type": "UnitPriceSpecification",
-          price: "44.00",
+          price: "69.00",
           priceCurrency: "USD",
           billingDuration: 1,
           billingIncrement: 1,
@@ -196,11 +196,11 @@ export default function PricingPage() {
               className={`he ${s.h1}`}
               style={{ "--he-d": "0.06s" } as CSSProperties}
             >
-              Merios Plus is <em>$44 a year.</em>
+              Merios Plus is <em>$69 a year.</em>
             </h1>
             <p className={`he ${s.lede}`} style={{ "--he-d": "0.16s" } as CSSProperties}>
               The app is free to download on the App Store. The daily side and your first lab
-              report are free for good. Plus costs $44/year with a 3‑day free trial on the annual
+              report are free for good. Plus costs $69/year with a 3‑day free trial on the annual
               plan. Blood work is not included — Merios reads panels you already have.
             </p>
           </div>
@@ -232,7 +232,7 @@ export default function PricingPage() {
                   <Link href="/compare/merios-vs-siphox-health">
                     SiPhox
                   </Link>{" "}
-                  sells kits from about $99 to $245, draw included. Those prices buy blood. The $44 buys
+                  sells kits from about $99 to $245, draw included. Those prices buy blood. The $69 buys
                   the reading of it.
                 </p>
                 <p className={s.body}>

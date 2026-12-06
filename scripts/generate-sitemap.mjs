@@ -91,6 +91,7 @@ const STATIC_ROUTES = [
   { path: '/tools/dhea-unit-converter', priority: 0.7, changefreq: 'monthly' },
   { path: '/tools/progesterone-unit-converter', priority: 0.7, changefreq: 'monthly' },
   { path: '/tools/magnesium-unit-converter', priority: 0.7, changefreq: 'monthly' },
+  { path: '/tools/estradiol-unit-converter', priority: 0.7, changefreq: 'monthly' },
   { path: '/tools/bilirubin-unit-converter', priority: 0.7, changefreq: 'monthly' },
   { path: '/tools/corrected-calcium-calculator', priority: 0.7, changefreq: 'monthly' },
   { path: '/blog/category/blood-tests', priority: 0.7, changefreq: 'weekly' },

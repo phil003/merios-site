@@ -397,6 +397,18 @@ export const TOOLS: Tool[] = [
     plateSub: "serum magnesium · 2 mEq/L",
     related: ["corrected-calcium-calculator", "mmol-to-mg-dl-converter", "anion-gap-calculator"],
   },
+  {
+    slug: "estradiol-unit-converter",
+    topic: "Unit converters",
+    eyebrow: "Estradiol Units",
+    title: "Estradiol Converter",
+    description:
+      "Estradiol (E2) between pg/mL, pmol/L and ng/L, with tables in both directions, Mayo Clinic ranges for men and women, and when the test method matters at low levels.",
+    inputs: "1 input",
+    plate: "1 pg/mL = 3.671 pmol/L",
+    plateSub: "Mayo Clinic Labs · serum estradiol",
+    related: ["progesterone-unit-converter", "testosterone-unit-converter", "dhea-unit-converter"],
+  },
 ];
 
 export function toolHref(tool: Tool): string {

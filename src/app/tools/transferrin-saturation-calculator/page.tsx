@@ -8,10 +8,10 @@ import TSATCalculator from "@/components/calculators/TSATCalculator";
 import { BreadcrumbSchema, FAQPageSchema } from "@/components/StructuredData";
 import t from "../tools.module.css";
 
-const TITLE = "TSAT Calculator: Transferrin Saturation from TIBC";
+const TITLE = "TSAT Calculator: Iron Saturation from Iron & TIBC";
 const NAME = "TSAT Calculator (Transferrin Saturation)";
 const DESCRIPTION =
-  "Free TSAT calculator: serum iron ÷ TIBC × 100. Enter TIBC, UIBC or transferrin, get your saturation in seconds, with worked examples and the 20–50% range.";
+  "Calculate TSAT (iron saturation) in seconds: serum iron ÷ TIBC × 100. Works from TIBC, UIBC or transferrin, in µg/dL or µmol/L, with worked examples.";
 
 // Sources (fetched 2026-11-23):
 // - Adult reference TSAT: men 20–50%, women 15–45% — MedlinePlus https://medlineplus.gov/ency/article/003489.htm

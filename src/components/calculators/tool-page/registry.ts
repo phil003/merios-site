@@ -345,7 +345,19 @@ export const TOOLS: Tool[] = [
     inputs: "1 input",
     plate: "1 µg/dL = 0.02714 µmol/L",
     plateSub: "DHEA-S",
-    related: ["testosterone-unit-converter", "free-testosterone-calculator", "progesterone-unit-converter"],
+    related: ["testosterone-unit-converter", "cortisol-unit-converter", "progesterone-unit-converter"],
+  },
+  {
+    slug: "cortisol-unit-converter",
+    topic: "Unit converters",
+    eyebrow: "Cortisol Units",
+    title: "Cortisol Unit Converter",
+    description:
+      "Serum cortisol between nmol/L, mcg/dL (µg/dL), ng/mL and µg/L, with a quick table, why a morning and an afternoon result use different intervals, and assay caveats.",
+    inputs: "1 input",
+    plate: "1 mcg/dL = 27.59 nmol/L",
+    plateSub: "MSD Manuals · serum cortisol",
+    related: ["dhea-unit-converter", "testosterone-unit-converter", "progesterone-unit-converter"],
   },
   {
     // Has had its own page since launch; the v2 hub lists it (it was missing).

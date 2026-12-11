@@ -34,9 +34,9 @@ const FAQ_ITEMS = [
 ];
 
 export const metadata: Metadata = {
-  title: "Free Androgen Index Calculator (FAI) in ng/dL",
+  title: "FAI Calculator: Free Androgen Index (ng/dL or nmol/L)",
   description:
-    "Free androgen index calculator: enter total testosterone in ng/dL, nmol/L or ng/mL and SHBG to get FAI, the formula worked out, and what it means for women.",
+    "FAI calculator: enter total testosterone (ng/dL, nmol/L or ng/mL) and SHBG to get your free androgen index, with the formula and typical ranges for women.",
   alternates: { canonical: URL },
   openGraph: {
     title: "Free Androgen Index Calculator (FAI)",

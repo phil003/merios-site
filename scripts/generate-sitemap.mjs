@@ -79,6 +79,7 @@ const STATIC_ROUTES = [
   { path: '/tools/free-androgen-index-calculator', priority: 0.7, changefreq: 'monthly' },
   { path: '/tools/tyg-index-calculator', priority: 0.7, changefreq: 'monthly' },
   { path: '/tools/transferrin-saturation-calculator', priority: 0.7, changefreq: 'monthly' },
+  { path: '/tools/rbc-indices-calculator', priority: 0.7, changefreq: 'monthly' },
   { path: '/tools/sarcopenia-index-calculator', priority: 0.7, changefreq: 'monthly' },
   { path: '/tools/lpa-unit-converter', priority: 0.7, changefreq: 'monthly' },
   { path: '/tools/vitamin-d-unit-converter', priority: 0.7, changefreq: 'monthly' },

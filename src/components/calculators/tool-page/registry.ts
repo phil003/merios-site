@@ -82,6 +82,18 @@ export const TOOLS: Tool[] = [
     related: ["iron-unit-converter", "neutrophil-lymphocyte-ratio-calculator", "phenoage-calculator"],
   },
   {
+    slug: "rbc-indices-calculator",
+    topic: "Blood count and iron",
+    eyebrow: "Red Cell Indices",
+    title: "RBC Indices Calculator (MCV, MCH, MCHC)",
+    description:
+      "MCV, MCH and MCHC from hemoglobin, hematocrit and RBC count, in US or SI units, with each formula worked out and a note on why it can differ from your report.",
+    inputs: "3 inputs",
+    plate: "MCHC = Hb ÷ Hct × 100",
+    plateSub: "MCV · MCH · MCHC, from your CBC",
+    related: ["transferrin-saturation-calculator", "iron-unit-converter", "neutrophil-lymphocyte-ratio-calculator"],
+  },
+  {
     slug: "a1c-calculator",
     topic: "Metabolism and hormones",
     eyebrow: "A1C → eAG",

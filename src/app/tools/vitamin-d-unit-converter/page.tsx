@@ -25,42 +25,35 @@ const FAQ_ITEMS = [
   { q: "Does Merios store these numbers?", a: "No. The converter runs entirely in your browser. Your inputs never leave your device and are not sent to a server." },
 ];
 
-// ng/mL -> nmol/L (x 2.496), rounded to the nearest whole number.
+// ng/mL -> nmol/L (x 2.496), one decimal. Status = NIH ODS fact sheet bands (nmol/L: below 30, 30-50, 50-125, above 125).
 const NG_ROWS: [string, string, string][] = [
-  ["10 ng/mL", "25 nmol/L", "Deficient (UK deficiency line)"],
-  ["12 ng/mL", "30 nmol/L", "Deficiency threshold (IOM)"],
-  ["15 ng/mL", "37 nmol/L", "Inadequate for some people"],
-  ["20 ng/mL", "50 nmol/L", "Adequate (IOM)"],
-  ["25 ng/mL", "62 nmol/L", "Adequate (IOM)"],
-  ["30 ng/mL", "75 nmol/L", "Sufficient (old Endocrine Society line)"],
-  ["40 ng/mL", "100 nmol/L", "Sufficient"],
-  ["50 ng/mL", "125 nmol/L", "Upper end of the IOM range"],
-  ["60 ng/mL", "150 nmol/L", "Above 50 ng/mL"],
-  ["80 ng/mL", "200 nmol/L", "Above 50 ng/mL"],
-  ["100 ng/mL", "250 nmol/L", "Top of most lab ranges"],
-  ["150 ng/mL", "374 nmol/L", "Toxicity reported above this"],
+  ["10 ng/mL", "25.0 nmol/L", "Below 12 ng/mL: deficient range"],
+  ["20 ng/mL", "49.9 nmol/L", "At the 20 ng/mL line: adequate for most"],
+  ["30 ng/mL", "74.9 nmol/L", "Adequate for most"],
+  ["40 ng/mL", "99.8 nmol/L", "Adequate for most"],
+  ["50 ng/mL", "124.8 nmol/L", "Adequate for most"],
+  ["60 ng/mL", "149.8 nmol/L", "Above 50 ng/mL: potential adverse effects"],
+  ["70 ng/mL", "174.7 nmol/L", "Above 50 ng/mL: potential adverse effects"],
+  ["80 ng/mL", "199.7 nmol/L", "Above 50 ng/mL: potential adverse effects"],
+  ["100 ng/mL", "249.6 nmol/L", "Above 50 ng/mL: potential adverse effects"],
+  ["150 ng/mL", "374.4 nmol/L", "Above 50 ng/mL: potential adverse effects"],
 ];
 
-// nmol/L -> ng/mL (divide by 2.496), one decimal.
+// nmol/L -> ng/mL (x 0.4006), one decimal.
 const NMOL_ROWS: [string, string, string][] = [
-  ["25 nmol/L", "10.0 ng/mL", "Deficient (UK deficiency line)"],
-  ["30 nmol/L", "12.0 ng/mL", "Deficiency threshold (IOM)"],
-  ["40 nmol/L", "16.0 ng/mL", "Inadequate for some people"],
-  ["50 nmol/L", "20.0 ng/mL", "Adequate (IOM)"],
-  ["60 nmol/L", "24.0 ng/mL", "Adequate (IOM)"],
-  ["75 nmol/L", "30.0 ng/mL", "Sufficient (old Endocrine Society line)"],
-  ["100 nmol/L", "40.1 ng/mL", "Sufficient"],
-  ["125 nmol/L", "50.1 ng/mL", "Upper end of the IOM range"],
-  ["150 nmol/L", "60.1 ng/mL", "Above 50 ng/mL"],
-  ["200 nmol/L", "80.1 ng/mL", "Above 50 ng/mL"],
-  ["250 nmol/L", "100.2 ng/mL", "Top of most lab ranges"],
+  ["25 nmol/L", "10.0 ng/mL", "Below 30 nmol/L: deficient range"],
+  ["50 nmol/L", "20.0 ng/mL", "Adequate for most"],
+  ["75 nmol/L", "30.0 ng/mL", "Adequate for most"],
+  ["100 nmol/L", "40.1 ng/mL", "Adequate for most"],
+  ["125 nmol/L", "50.1 ng/mL", "Adequate for most"],
+  ["150 nmol/L", "60.1 ng/mL", "Above 125 nmol/L: potential adverse effects"],
+  ["250 nmol/L", "100.2 ng/mL", "Above 125 nmol/L: potential adverse effects"],
 ];
 
 /* Row status dot (presentation only), the same bands the converter applies. */
 function toneOf(band: string): "ok" | "warn" | "bad" {
-  if (band.startsWith("Deficient")) return "bad";
-  if (band === "Toxicity reported above this") return "bad";
-  if (band === "Deficiency threshold (IOM)" || band === "Inadequate for some people" || band === "Above 50 ng/mL" || band === "Top of most lab ranges") return "warn";
+  if (band.startsWith("Below")) return "bad";
+  if (band.startsWith("Above")) return "warn";
   return "ok";
 }
 
@@ -135,21 +128,27 @@ export default function Page() {
                 range.
               </p>
 
-              <h2>ng/mL to nmol/L: the reference table</h2>
+              <h2>Vitamin D conversion table (ng/mL ↔ nmol/L)</h2>
               <p>
-                The values most people arrive with. The right-hand column uses the same cut-points as the converter
-                above: the Institute of Medicine (IOM) bands as summarised by the NIH Office of Dietary Supplements, the
-                UK deficiency line, and the 30 ng/mL &ldquo;sufficient&rdquo; threshold from the Endocrine Society&apos;s
-                2011 guideline.
+                60 ng/mL is about 150 nmol/L, 30 ng/mL is about 75 nmol/L, and 50 ng/mL is about 125 nmol/L. The factor
+                is 1 ng/mL = 2.496 nmol/L (often rounded to 2.5), and 1 nmol/L = 0.4006 ng/mL. The status column uses the
+                bands in the NIH Office of Dietary Supplements fact sheet for 25-hydroxyvitamin D: below 12 ng/mL (30
+                nmol/L) is in the deficient range, 12 to 20 ng/mL (30 to 50 nmol/L) is generally considered inadequate
+                for bone and overall health, 20 ng/mL (50 nmol/L) and above is generally considered adequate, and above
+                50 ng/mL (125 nmol/L) is where potential adverse effects are noted. These are population bands, not a
+                diagnosis; read your own result against the range on your report. The Endocrine Society&apos;s 2011
+                guideline used 30 ng/mL (75 nmol/L) as &ldquo;sufficient&rdquo;; its 2024 guideline does not set a
+                target level for disease prevention.
               </p>
+              <h3>ng/mL to nmol/L</h3>
               <div className={t.tableWrap} data-rv="">
                 <table className={`${t.table} ${t.tableRange}`}>
-                  <caption className={`${t.caption} ${t.captionPlain}`}>25-OH vitamin D in ng/mL converted to nmol/L, 10 to 150 ng/mL</caption>
+                  <caption className={`${t.caption} ${t.captionPlain}`}>25-OH vitamin D in ng/mL converted to nmol/L, 10 to 150 ng/mL, with NIH ODS bands</caption>
                   <thead>
                     <tr>
                       <th scope="col" className={t.colHead}>Vitamin D in ng/mL</th>
                       <th scope="col" className={t.colHead}>Same level in nmol/L</th>
-                      <th scope="col" className={t.colHead}>Where that sits</th>
+                      <th scope="col" className={t.colHead}>NIH ODS band</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -164,7 +163,7 @@ export default function Page() {
                 </table>
               </div>
 
-              <h2>nmol/L to ng/mL: the same table in reverse</h2>
+              <h3>nmol/L to ng/mL</h3>
               <p>
                 If your lab is in the UK, Canada, Australia or most of Europe, your report is in nmol/L, while most
                 articles and supplement advice written in the US quote ng/mL. This is the direction you need to read one
@@ -177,7 +176,7 @@ export default function Page() {
                     <tr>
                       <th scope="col" className={t.colHead}>Vitamin D in nmol/L</th>
                       <th scope="col" className={t.colHead}>Same level in ng/mL</th>
-                      <th scope="col" className={t.colHead}>Where that sits</th>
+                      <th scope="col" className={t.colHead}>NIH ODS band</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -198,9 +197,9 @@ export default function Page() {
                 them. The IOM, which set the US dietary reference intakes in 2011, considers 20 ng/mL (50 nmol/L) enough
                 for bone health in nearly everyone. The Endocrine Society&apos;s 2011 guideline called below 20 ng/mL (50
                 nmol/L) &ldquo;deficient&rdquo;, 21 to 29 ng/mL &ldquo;insufficient&rdquo; and 30 ng/mL (75 nmol/L) and
-                above &ldquo;sufficient&rdquo;, and many US lab reports still print that 30 to 100 ng/mL range. In 2024 the Society published a new guideline that no longer
-                endorses a specific sufficiency level and advises against routine vitamin D testing in healthy adults
-                under 75. The UK uses a lower deficiency line again, 25 nmol/L.
+                above &ldquo;sufficient&rdquo;, and many US lab reports still print that 30 to 100 ng/mL range. In 2024 the Society published a new guideline that does not
+                set a target level for disease prevention and suggests against routine 25(OH)D testing in the general
+                population. The UK uses a lower deficiency line again, 25 nmol/L.
               </p>
               <p>
                 So a result of 25 ng/mL (62 nmol/L) is &ldquo;adequate&rdquo; by one definition and

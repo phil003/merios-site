@@ -312,6 +312,18 @@ export const TOOLS: Tool[] = [
     related: ["cholesterol-unit-converter", "non-hdl-cholesterol-calculator", "vitamin-d-unit-converter"],
   },
   {
+    slug: "apob-unit-converter",
+    topic: "Unit converters",
+    eyebrow: "ApoB Units",
+    title: "ApoB Unit Converter",
+    description:
+      "ApoB between g/L, mg/dL and mg/L, with an nmol/L estimate and its caveat, a quick table, 2026 guideline levels in both units, and why ApoB never converts to LDL.",
+    inputs: "1 input",
+    plate: "1 g/L = 100 mg/dL",
+    plateSub: "MSD Manuals · apolipoprotein B",
+    related: ["cholesterol-unit-converter", "lpa-unit-converter", "non-hdl-cholesterol-calculator"],
+  },
+  {
     slug: "creatinine-unit-converter",
     topic: "Unit converters",
     eyebrow: "Lab Units",

@@ -192,7 +192,9 @@ export default function Page() {
                 that goes with high triglycerides, insulin resistance and excess liver fat. That is exactly when LDL
                 alone tends to understate risk, and why a{" "}
                 <Link href="/blog/cholesterol-220-high">total cholesterol of 220</Link> can mean very different things
-                depending on what sits behind it. The{" "}
+                depending on what sits behind it. Non-HDL minus LDL is your{" "}
+                <Link href="/tools/remnant-cholesterol-calculator">remnant cholesterol</Link>, the cholesterol in those
+                triglyceride-rich particles. The{" "}
                 <Link href="/blog/cholesterol-ratio-calculator">cholesterol ratio</Link> is another way of reading the
                 same two inputs.
               </p>

@@ -118,6 +118,18 @@ export const TOOLS: Tool[] = [
     related: ["cholesterol-unit-converter", "lpa-unit-converter", "triglyceride-hdl-ratio"],
   },
   {
+    slug: "remnant-cholesterol-calculator",
+    topic: "Heart and lipids",
+    eyebrow: "Lipids",
+    title: "Remnant Cholesterol Calculator",
+    description:
+      "Total minus HDL minus LDL, in mg/dL or mmol/L: the cholesterol in triglyceride-rich particles, with a check for when a Friedewald LDL makes it just TG ÷ 5.",
+    inputs: "3–4 inputs",
+    plate: "total − HDL − LDL",
+    plateSub: "Quispe 2021 · mg/dL or mmol/L",
+    related: ["non-hdl-cholesterol-calculator", "cholesterol-unit-converter", "apob-unit-converter"],
+  },
+  {
     slug: "tyg-index-calculator",
     topic: "Metabolism and hormones",
     eyebrow: "Insulin Resistance",

@@ -72,6 +72,7 @@ const STATIC_ROUTES = [
   { path: '/tools/ast-alt-ratio-calculator', priority: 0.7, changefreq: 'monthly' },
   { path: '/tools/mmol-to-mg-dl-converter', priority: 0.7, changefreq: 'monthly' },
   { path: '/tools/non-hdl-cholesterol-calculator', priority: 0.7, changefreq: 'monthly' },
+  { path: '/tools/remnant-cholesterol-calculator', priority: 0.7, changefreq: 'monthly' },
   { path: '/tools/homa-ir-calculator', priority: 0.7, changefreq: 'monthly' },
   { path: '/tools/a1c-calculator', priority: 0.7, changefreq: 'monthly' },
   { path: '/tools/zone-2-calculator', priority: 0.7, changefreq: 'monthly' },

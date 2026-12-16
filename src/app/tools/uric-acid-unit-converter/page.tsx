@@ -19,6 +19,7 @@ const FAQ_ITEMS = [
   { q: "How do you convert uric acid from mg/dL to µmol/L?", a: "Multiply by 59.48. A uric acid level of 6 mg/dL is 356.9 µmol/L, usually rounded to 357. The factor comes from the molar mass of uric acid, 168.11 g/mol. Many labs and quick references round it to 59.5 or 60, which is why you will also see 6 mg/dL written as 360 µmol/L." },
   { q: "How do you convert uric acid from µmol/L (micromol/L) to mg/dL?", a: "Divide by 59.48, or multiply by 0.0168. µmol/L is the same unit as micromol/L and umol/L, just written differently. A level of 360 µmol/L is 6.05 mg/dL, 300 µmol/L is 5.04 mg/dL and 420 µmol/L is 7.06 mg/dL. Dividing by 60 in your head gets you within about one percent." },
   { q: "How do you convert uric acid from mmol/L to mg/dL?", a: "Multiply by 1,000 to get µmol/L, then divide by 59.48. In one step, multiply mmol/L by 16.81. A result of 0.36 mmol/L is 6.05 mg/dL, and 0.42 mmol/L is 7.06 mg/dL. mmol/L and µmol/L are the same scale, a factor of 1,000 apart." },
+  { q: "What is the BUA conversion factor?", a: "On a uric acid result, BUA is used as shorthand for blood uric acid, so the same factor applies: 59.48 between mg/dL and µmol/L, or 16.81 from mmol/L to mg/dL. A BUA of 420 µmol/L (0.42 mmol/L) is 7.06 mg/dL." },
   { q: "Is 360 µmol/L the same as 6 mg/dL?", a: "Almost. Exactly, 360 µmol/L is 6.05 mg/dL and 6 mg/dL is 356.9 µmol/L. Gout guidelines and many labs treat 360 µmol/L and 6 mg/dL as the same threshold because they round the factor to 60. The difference is well within normal lab variation." },
   { q: "What is a normal uric acid level in µmol/L?", a: "It depends on the lab, your sex and the assay. MedlinePlus lists normal values of 3.0 to 7.1 mg/dL for women (about 180 to 420 µmol/L) and 4.0 to 8.6 mg/dL for men (about 240 to 510 µmol/L), while other labs print upper limits closer to 6.0 and 7.2 mg/dL. Always read your result against the range on your own report." },
   { q: "What uric acid level is considered high?", a: "Above about 6.8 mg/dL (405 µmol/L), urate exceeds its solubility in body fluids, which is the most common definition of hyperuricemia. Separately, gout guidelines from the American College of Rheumatology and EULAR aim for below 6 mg/dL (360 µmol/L) in people treated for gout. A high result is associated with gout and kidney stones but does not by itself mean you have either; discuss it with your clinician." },
@@ -54,6 +55,23 @@ const UMOL_ROWS: [string, string, string][] = [
   ["480 µmol/L", "8.07 mg/dL", "Above saturation"],
   ["540 µmol/L", "9.08 mg/dL", "Above most lab ranges"],
   ["600 µmol/L", "10.09 mg/dL", "Above most lab ranges"],
+];
+
+// mmol/L -> mg/dL (x 1,000 / 59.48), two decimals.
+const MMOL_ROWS: [string, string, string][] = [
+  ["0.10 mmol/L", "1.68 mg/dL", "Below most lab ranges"],
+  ["0.20 mmol/L", "3.36 mg/dL", "Within usual adult ranges"],
+  ["0.25 mmol/L", "4.20 mg/dL", "Within usual adult ranges"],
+  ["0.30 mmol/L", "5.04 mg/dL", "Severe gout target line (EULAR)"],
+  ["0.35 mmol/L", "5.88 mg/dL", "Within usual adult ranges"],
+  ["0.36 mmol/L", "6.05 mg/dL", "Gout treat-to-target line (ACR, EULAR)"],
+  ["0.40 mmol/L", "6.72 mg/dL", "Close to saturation"],
+  ["0.42 mmol/L", "7.06 mg/dL", "Above saturation"],
+  ["0.45 mmol/L", "7.57 mg/dL", "Above saturation"],
+  ["0.48 mmol/L", "8.07 mg/dL", "Above saturation"],
+  ["0.50 mmol/L", "8.41 mg/dL", "Above saturation"],
+  ["0.55 mmol/L", "9.25 mg/dL", "Above most lab ranges"],
+  ["0.60 mmol/L", "10.09 mg/dL", "Above most lab ranges"],
 ];
 
 /* Row status dot (presentation only), the same bands the converter applies. */
@@ -133,6 +151,35 @@ export default function Page() {
                 which is why 6 mg/dL and 360 µmol/L are treated as the same line. The gap is under one percent, smaller
                 than the day-to-day variation in uric acid itself, so it never changes how a result is read.
               </p>
+
+              <h2>Uric acid mmol/L to mg/dL: multiply by 16.81</h2>
+              <p>
+                To convert uric acid from mmol/L to mg/dL, multiply by 16.81 (the table uses the unrounded factor). So 0.36 mmol/L is 6.05 mg/dL and 0.42 mmol/L
+                is 7.06 mg/dL. To go from mg/dL to mmol/L, multiply by 0.05948: 5 mg/dL is 0.297 mmol/L, 6 mg/dL is 0.357
+                mmol/L, 7 mg/dL is 0.416 mmol/L and 8 mg/dL is 0.476 mmol/L. Do not use the glucose factor (18) or the
+                cholesterol factor (38.67) here, because each substance has its own molar mass.
+              </p>
+              <div className={t.tableWrap} data-rv="">
+                <table className={`${t.table} ${t.tableRange}`}>
+                  <caption className={`${t.caption} ${t.captionPlain}`}>Uric acid in mmol/L converted to mg/dL, 0.10 to 0.60 mmol/L</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" className={t.colHead}>Uric acid in mmol/L</th>
+                      <th scope="col" className={t.colHead}>Same level in mg/dL</th>
+                      <th scope="col" className={t.colHead}>Where that sits</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {MMOL_ROWS.map(([from, to, band]) => (
+                      <tr key={from} data-tone={toneOf(band)}>
+                        <th scope="row" className={t.rowHead}>{from}</th>
+                        <td className={t.cell}>{to}</td>
+                        <td className={t.cellNote}>{band}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
 
               <h2>mg/dL to µmol/L: the reference table</h2>
               <p>

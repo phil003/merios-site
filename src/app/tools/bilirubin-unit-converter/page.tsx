@@ -6,6 +6,7 @@ import ToolHero from "@/components/calculators/tool-page/ToolHero";
 import ToolFaq from "@/components/calculators/tool-page/ToolFaq";
 import ToolRelated from "@/components/calculators/tool-page/ToolRelated";
 import BilirubinConverter from "@/components/calculators/BilirubinConverter";
+import IndirectBilirubinCalculator from "@/components/calculators/IndirectBilirubinCalculator";
 import { BreadcrumbSchema, FAQPageSchema } from "@/components/StructuredData";
 import t from "../tools.module.css";
 
@@ -23,6 +24,7 @@ const FAQ_ITEMS = [
   { q: "Is 20 µmol/L bilirubin normal?", a: "For total bilirubin in an adult, usually yes. 20 µmol/L is 1.17 mg/dL, and MedlinePlus lists a normal total bilirubin of 0.1 to 1.2 mg/dL, or 1.71 to 20.5 µmol/L. The range on your own report is the one that applies." },
   { q: "What bilirubin level causes jaundice?", a: "MedlinePlus notes that a blood bilirubin level of about 2.0 mg/dL (34 µmol/L) can cause jaundice, the yellowing of the skin and the whites of the eyes. It becomes more obvious as the level rises. Jaundice is a sign, not a diagnosis, and a new yellow tint is worth raising with a clinician promptly." },
   { q: "Is the conversion factor different for direct and total bilirubin?", a: "No. Direct (conjugated), indirect (unconjugated) and total bilirubin all convert with the same factor, 17.1, because the molecule being counted is the same. What differs is the reference range: MedlinePlus lists direct bilirubin as less than 0.3 mg/dL, or less than 5.1 µmol/L." },
+  { q: "How do you calculate indirect bilirubin?", a: "Subtract direct bilirubin from total bilirubin, using the same unit for both: indirect = total − direct. A total of 1.5 mg/dL with a direct of 0.2 mg/dL gives an indirect of 1.3 mg/dL, or 22.2 µmol/L. Indirect bilirubin on a lab report is usually this calculated value." },
   { q: "Can I use this converter for a newborn's bilirubin?", a: "The unit math is the same, so it will convert a newborn result correctly. It does not interpret it. Newborn jaundice is read on charts that depend on the baby's age in hours, gestational age and risk factors, as set out in the American Academy of Pediatrics 2022 guideline. Your baby's care team reads those levels." },
   { q: "Does Merios store these numbers?", a: "No. The converter runs entirely in your browser. Your inputs never leave your device and are not sent to a server." },
 ];
@@ -60,6 +62,15 @@ const UMOL_ROWS: [string, string, string][] = [
   ["342 µmol/L", "20.00 mg/dL", "Well above the range"],
 ];
 
+// total, direct, total − direct (mg/dL), then x 17.104 in µmol/L.
+const INDIRECT_ROWS: [string, string, string, string][] = [
+  ["0.8 mg/dL", "0.2 mg/dL", "0.6 mg/dL", "10.3 µmol/L"],
+  ["1.2 mg/dL", "0.3 mg/dL", "0.9 mg/dL", "15.4 µmol/L"],
+  ["1.5 mg/dL", "0.2 mg/dL", "1.3 mg/dL", "22.2 µmol/L"],
+  ["2.0 mg/dL", "0.4 mg/dL", "1.6 mg/dL", "27.4 µmol/L"],
+  ["3.0 mg/dL", "0.5 mg/dL", "2.5 mg/dL", "42.8 µmol/L"],
+];
+
 /* Row status dot (presentation only), the same bands the converter applies. */
 function toneOf(band: string): "ok" | "warn" | "bad" {
   if (band.startsWith("Well above")) return "bad";
@@ -92,6 +103,7 @@ export default function Page() {
     featureList: [
       "mg/dL to µmol/L conversion",
       "µmol/L to mg/dL conversion",
+      "Indirect bilirubin from total and direct bilirubin",
       "Reference tables for both directions",
       "Runs entirely in the browser, no data sent to a server",
     ],
@@ -122,6 +134,7 @@ export default function Page() {
 
         <div className={t.wrap}>
           <BilirubinConverter />
+          <IndirectBilirubinCalculator />
           <section className={t.after}>
             <div className={`editorial-prose ${t.prose}`}>
               <h2>The conversion, in one line</h2>
@@ -191,6 +204,39 @@ export default function Page() {
                   </tbody>
                 </table>
               </div>
+
+              <h2>How to calculate indirect bilirubin</h2>
+              <p>
+                Indirect bilirubin = total bilirubin − direct bilirubin. Use two numbers from the same blood draw, in the
+                same unit. The calculator above does the subtraction and gives the answer in mg/dL and µmol/L.
+              </p>
+              <div className={t.tableWrap} data-rv="">
+                <table className={t.table}>
+                  <caption className={`${t.caption} ${t.captionPlain}`}>Indirect bilirubin worked out from total and direct bilirubin</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" className={t.colHead}>Total</th>
+                      <th scope="col" className={t.colHead}>Direct</th>
+                      <th scope="col" className={t.colHead}>Indirect</th>
+                      <th scope="col" className={t.colHead}>Indirect in µmol/L</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {INDIRECT_ROWS.map(([total, direct, indirect, umol]) => (
+                      <tr key={total}>
+                        <th scope="row" className={t.rowHead}>{total}</th>
+                        <td className={t.cell}>{direct}</td>
+                        <td className={t.cell}>{indirect}</td>
+                        <td className={t.cell}>{umol}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p>
+                MedlinePlus lists normal values for total and direct bilirubin, not for indirect. If your report prints an
+                indirect range, use that one.
+              </p>
 
               <h2>What the thresholds mean</h2>
               <p>

@@ -91,17 +91,17 @@ export function WebApplicationSchema() {
         availability: "https://schema.org/InStock",
         url: "https://apps.apple.com/app/merios/id6760352598",
         description:
-          "Free to download. The daily Merios Score, the journal and manual marker entry are free for good. iPhone, iOS 15.1 or later, on the App Store in 174 countries and regions.",
+          "Free to download. The daily Sleep, Activity and Zen scores and manual marker entry are free for good. iPhone, iOS 15.1 or later, on the App Store in 174 countries and regions.",
       },
       {
         "@type": "Offer",
         name: "Merios Plus",
-        price: "44.00",
+        price: "79.00",
         priceCurrency: "USD",
         availability: "https://schema.org/InStock",
         url: "https://apps.apple.com/app/merios/id6760352598",
         description:
-          "Every lab report after your first (the first is read free), blood in depth with biological age, and Insights. Billed yearly, with a 3-day free trial.",
+          "Lab report scans, Readiness each morning, the detail behind every score, blood in depth with biological age, and Insights. Billed yearly, with a 3-day free trial.",
       },
     ],
     featureList: [

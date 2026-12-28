@@ -18,7 +18,7 @@ const DOORS = [
   },
   {
     href: "/bloodwork",
-    kicker: "First report free",
+    kicker: "Any lab, photo or PDF",
     title: "I have a blood test",
     line: "Every marker, read in your lab's own range.",
     Icon: ReportGlyph,

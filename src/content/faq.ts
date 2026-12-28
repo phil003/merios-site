@@ -112,13 +112,13 @@ export const FAQ_ENTRIES: FaqEntry[] = [
     id: "how-much-does-merios-cost",
     group: "pricing",
     q: "How much does Merios cost?",
-    a: "Merios is free to download; the daily side and your first lab report are free for good. Merios Plus is $44 a year with a 3-day free trial on the annual plan, or a monthly and weekly option — you choose on the App Store, where the current price for your country is always shown. There are no ads and no ad-supported tier: Plus pays for the product, which keeps it independent by design.",
+    a: "Merios is free to download; your daily scores and markers entered by hand are free for good. Merios Plus is $79 a year with a 3-day free trial on the annual plan, or a monthly and weekly option — you choose on the App Store, where the current price for your country is always shown. There are no ads and no ad-supported tier: Plus pays for the product, which keeps it independent by design.",
   },
   {
     id: "is-the-daily-read-free",
     group: "pricing",
-    q: "Is the daily read really free?",
-    a: "Yes, with no trial clock. The Apple Health import, Today, Sleep, Activity and Zen with their charts over 24 hours and 7 days, the morning check-in, the weekly challenge, Breathe and the journal are free for good, and so is your first lab report, scanned and read. Merios Plus adds every report after the first, biological age, your 7-day score, a full year of every daily line and a monthly report.",
+    q: "Are the daily scores really free?",
+    a: "Yes, with no trial clock. The Apple Health import, your Sleep, Activity and Zen scores, the morning check-in, the weekly challenge and Breathe are free for good, and so is entering lab values by hand. Merios Plus adds lab report scans, your Readiness each morning, the detail behind every score, biological age, your 7-day score, a full year of every daily line and a monthly report.",
   },
   {
     id: "is-there-a-trial",
@@ -130,7 +130,7 @@ export const FAQ_ENTRIES: FaqEntry[] = [
     id: "do-you-bill-by-test",
     group: "pricing",
     q: "Do you bill per blood test?",
-    a: "No. Your first lab report is read free, and Merios Plus covers every report after it, with no charge per test. You bring the labs; Merios reads them.",
+    a: "No. Merios Plus covers every report you scan, with no charge per test, and typing values in by hand is free. You bring the labs; Merios reads them.",
   },
 
   // ─── Support ──────────────────────────────────────────────────────────────

@@ -16,8 +16,8 @@ import "@/components/paths/paths.css";
  * /apple-watch — the watch way in (two-paths positioning, 26/11/2026; doc
  * "Merios — double positionnement (montre / sang)"). Destination of the watch
  * ads and of the home's "I have an Apple Watch" door, and the answer to
- * Livity's /watch. Every claim is what the 2.2 does (App Store listing 2.2,
- * app/REFONTE_UX_2.2/METADONNEES_ASC_2.2.md): "explained", never a training
+ * Livity's /watch. Every claim is what the 2.3 does (its free plan: the daily
+ * scores, not the detail behind them): "explained", never a training
  * instruction; Garmin, Oura and Whoop are competitors, never sources, until
  * the app session has measured what they write to Apple Health.
  */
@@ -25,7 +25,7 @@ import "@/components/paths/paths.css";
 const PAGE_URL = "https://merios.life/apple-watch";
 const TITLE = "Merios for Apple Watch: Recovery, Sleep & Stress, Free";
 const DESCRIPTION =
-  "Your Apple Watch knows more than it tells you. Merios explains your recovery, sleep and stress every morning. No extra device needed. Free, every day.";
+  "Your Apple Watch knows more than it tells you. Merios explains your recovery, sleep and stress every morning. No extra device needed. Daily scores are free.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -61,13 +61,13 @@ const MORNING: [string, string, string][] = [
 
 const FREE = [
   "Your last 365 days imported from Apple Health, read only",
-  "Today, Sleep, Activity and Zen, with their charts over 24 hours and 7 days",
-  "Recovery every morning, your night drawn, tonight planned",
-  "The morning check-in, the weekly challenge and the journal",
+  "Your Sleep, Activity and Zen scores, every day",
+  "The morning check-in and the weekly challenge",
   "Breathe: four guided rhythms, from 1 to 10 minutes",
 ];
 const PLUS = [
-  "Your blood tests over time: every report after the first, next to the ones before",
+  "Your Readiness every morning, and the detail behind every score",
+  "Your lab reports scanned from a photo or a PDF, each next to the ones before",
   "Biological age, recomputed with every new report",
   "Your 7-day score and how it is computed",
   "A full year of every daily line, and a monthly report",
@@ -79,8 +79,8 @@ const FAQ = [
     a: "No. Merios reads what your Apple Watch and your iPhone already record in Apple Health: sleep, heart rate, heart rate variability, activity and workouts. No band to rent, no ring to buy.",
   },
   {
-    q: "Is the daily read really free?",
-    a: "Yes. The Apple Health import, Today, Sleep, Activity and Zen with their charts over 24 hours and 7 days, the morning check-in, the weekly challenge, Breathe and the journal are free for good, with no trial clock. Merios Plus is for going further: your blood tests over time, biological age, your 7-day score, a full year of every daily line and a monthly report.",
+    q: "Are the daily scores really free?",
+    a: "Yes. The Apple Health import, your Sleep, Activity and Zen scores, the morning check-in, the weekly challenge and Breathe are free for good, with no trial clock. Merios Plus is for going further: your Readiness each morning, the detail behind every score, lab report scans, biological age, your 7-day score, a full year of every daily line and a monthly report.",
   },
   {
     q: "Does Merios work with Garmin, Oura or Whoop?",
@@ -120,7 +120,7 @@ export default function AppleWatchPage() {
             </>
           }
           sub="Recovery, sleep and stress, explained every morning, from the data your watch already records. No extra device needed."
-          cta="Get your free morning read"
+          cta="Get your free daily scores"
           from="apple-watch"
           assure={
             <>
@@ -186,11 +186,11 @@ export default function AppleWatchPage() {
             <p className="hv2-eyebrow">03 · Free, every day</p>
             <div className="hv2-headrow">
               <h2 className="hv2-h2" id="aw-free-title">
-                Your mornings stay <em>free.</em>
+                Your daily scores stay <em>free.</em>
               </h2>
               <p className="hv2-lead">
-                No trial clock on the daily side of Merios. Plus is there for
-                your blood tests and the long view, if you want them.
+                No trial clock on your daily scores. Plus is there for the detail
+                behind them, your blood tests and the long view, if you want them.
               </p>
             </div>
             <div className="hv2-plans__grid" data-rv="">
@@ -212,7 +212,7 @@ export default function AppleWatchPage() {
               <article className="hv2-plan hv2-plan--free">
                 <h3 className="hv2-plan__name">Merios Plus, if you want more</h3>
                 <p className="hv2-plan__note">
-                  $44 a year, with a 3-day free trial on the annual plan.
+                  $79 a year, with a 3-day free trial on the annual plan.
                 </p>
                 <ul>
                   {PLUS.map((f) => (
@@ -272,8 +272,8 @@ export default function AppleWatchPage() {
                   Your blood test sees one day. Your watch saw the other 364.
                   Scan the report you already have and every marker sits in
                   your lab&rsquo;s range, next to your sleep, activity and
-                  stress. Your first report is free, and there is no new blood
-                  draw.
+                  stress. Scanning is part of Merios Plus, typing values in is
+                  free, and there is no new blood draw.
                 </p>
               </div>
               <a className="hv2-textlink" href="/bloodwork">
@@ -328,7 +328,7 @@ export default function AppleWatchPage() {
             </>
           }
           sub="Merios, the preventive health platform for your iPhone. No extra device needed. Free, every day."
-          cta="Get your free morning read"
+          cta="Get your free daily scores"
           from="apple-watch"
         />
       </main>

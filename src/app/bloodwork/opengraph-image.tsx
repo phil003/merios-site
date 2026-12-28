@@ -4,12 +4,12 @@ import { renderOgCard, OG_SIZE } from "@/lib/og";
 
 export const size = OG_SIZE;
 export const contentType = "image/png";
-export const alt = "Merios: your last blood test, finally readable. First report free.";
+export const alt = "Merios: your last blood test, finally readable. No new blood draw.";
 
 export default function OgImage() {
   return renderOgCard({
     eyebrow: "For your blood test",
     title: "Your last blood test, finally readable.",
-    meta: "First report free · No new blood draw",
+    meta: "Any lab, photo or PDF · No new blood draw",
   });
 }

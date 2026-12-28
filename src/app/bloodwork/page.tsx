@@ -17,15 +17,15 @@ import "@/components/paths/paths.css";
  * /bloodwork — the blood way in (two-paths positioning, 26/11/2026; doc
  * "Merios — double positionnement (montre / sang)"). Destination of the blood
  * ads and of the home's "I have a blood test" door. Every claim is what the
- * 2.2 does (App Store listing 2.2): the first report is scanned and read
- * free; Merios Plus is every report after it and the depth. Merios reads the
+ * 2.3 does: scanning a report is Merios Plus from the first one; typing values
+ * in, and reading the latest report with its ranges, is free. Merios reads the
  * reports people already have: no test sold, no new blood draw.
  */
 
 const PAGE_URL = "https://merios.life/bloodwork";
-const TITLE = "Blood Test Results App, First Report Free";
+const TITLE = "Blood Test Results App for iPhone";
 const DESCRIPTION =
-  "Scan the blood test you already have: every marker read in your lab's range, next to your sleep and activity. First report free, no new blood draw.";
+  "Scan the blood test you already have: every marker read in your lab's range, next to your sleep and activity. No new blood draw.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -45,7 +45,7 @@ const SCAN: [string, string][] = [
   ["Photograph it, or choose the PDF.", "From Quest, Labcorp, your doctor's portal or any other lab, in a photo or a PDF."],
   ["Every marker, read.", "Each value with its unit, its date and the range your lab printed. Most reports read in under a minute."],
   ["Nothing saved until you check it.", "You confirm the values before they join your timeline."],
-  ["Your first report is free.", "Every report after it is part of Merios Plus."],
+  ["Scan with Plus, or type for free.", "Scanning is part of Merios Plus, with a 3-day free trial on the annual plan. Entering values by hand is always free."],
 ];
 
 const DEPTH: [string, string, string][] = [
@@ -67,14 +67,13 @@ const DEPTH: [string, string, string][] = [
 ];
 
 const FREE = [
-  "Your first lab report, scanned and read",
-  "Every value with its unit and your lab's range",
-  "What sits outside its range, first, in plain words",
   "Any marker entered by hand, placed in its range",
-  "The daily side: Today, Sleep, Activity and Zen",
+  "Your latest report, every value with its unit and your lab's range",
+  "What sits outside its range, first, in plain words",
+  "Your Sleep, Activity and Zen scores, every day",
 ];
 const PLUS = [
-  "Every report after the first, next to the ones before",
+  "Every report scanned from a photo or a PDF, next to the ones before",
   "Trends from panel to panel, and biological age",
   "The 4 weeks before each blood test, and patterns in your own days",
   "A monthly report, written from your own numbers",
@@ -82,8 +81,8 @@ const PLUS = [
 
 const FAQ = [
   {
-    q: "Is the first report really free?",
-    a: "Yes. Your first lab report is scanned and read on the free plan: every marker, with its unit and the range your lab printed. Every report after it is part of Merios Plus. Entering a marker by hand is always free.",
+    q: "Is scanning a report free?",
+    a: "No. Scanning a report is part of Merios Plus, from the first one, and the annual plan starts with a 3-day free trial. Entering your values by hand is always free, and your latest report stays readable on the free plan: every value, with its unit and its range.",
   },
   {
     q: "Do I need a new blood test?",
@@ -95,7 +94,7 @@ const FAQ = [
   },
   {
     q: "What does Merios Plus add?",
-    a: "Every report after the first, each value next to its last reading, trends from panel to panel, biological age, the 4 weeks before each blood test, patterns in your own days and a monthly report. It is $44 a year with a 3-day free trial on the annual plan; monthly and weekly plans are also available.",
+    a: "Lab report scans, each value next to its last reading, trends from panel to panel, biological age, the 4 weeks before each blood test, patterns in your own days and a monthly report. It is $79 a year with a 3-day free trial on the annual plan; monthly and weekly plans are also available.",
   },
   {
     q: "What happens to the file I scan?",
@@ -127,16 +126,16 @@ export default function BloodworkPage() {
             </>
           }
           sub="Every marker in your lab's range, next to your sleep, activity and stress. Scan the report you already have."
-          cta="Scan your first report free"
+          cta="Get Merios on the App Store"
           from="bloodwork"
           assure={
             <>
-              First report free. No new blood draw.
+              No new blood draw. No extra device.
               <br />
               Any lab, photo or PDF. iPhone.
             </>
           }
-          facts={["First report free", "No new blood draw", "160+ biomarkers"]}
+          facts={["Any lab, photo or PDF", "No new blood draw", "160+ biomarkers"]}
           screen={{
             src: "/images/v2/screens/blood-panel.jpg",
             alt: "Merios panel screen, example data: 42 markers, 38 inside the lab's ranges, grouped by system.",
@@ -235,11 +234,11 @@ export default function BloodworkPage() {
             <p className="hv2-eyebrow">04 · Free and Plus</p>
             <div className="hv2-headrow">
               <h2 className="hv2-h2" id="bw-plans-title">
-                Your first report is free. <em>Plus follows the next ones.</em>
+                Type it in for free. <em>Plus scans it for you.</em>
               </h2>
               <p className="hv2-lead">
-                Start with the report you have. Add Merios Plus when your next
-                blood test lands.
+                Start with the report you have. Merios Plus reads it from a photo or
+                a PDF, and follows every one after it.
               </p>
             </div>
             <div className="hv2-plans__grid" data-rv="">
@@ -261,7 +260,7 @@ export default function BloodworkPage() {
               <article className="hv2-plan hv2-plan--free">
                 <h3 className="hv2-plan__name">Merios Plus</h3>
                 <p className="hv2-plan__price">
-                  <b>$44</b>
+                  <b>$79</b>
                   <span>a year</span>
                 </p>
                 <p className="hv2-plan__note">
@@ -301,7 +300,7 @@ export default function BloodworkPage() {
               </li>
               <li className="is-merios">
                 <h3>Merios</h3>
-                <p>The report you already have, and your iPhone. First report free.</p>
+                <p>The report you already have, and your iPhone.</p>
               </li>
             </ul>
             <p className="pth-fine">
@@ -353,11 +352,11 @@ export default function BloodworkPage() {
         <PathClose
           title={
             <>
-              Your first report, <em>read free.</em>
+              Your next report, <em>finally readable.</em>
             </>
           }
           sub="Merios, the preventive health platform for your iPhone. No new blood draw, no extra device."
-          cta="Scan your first report free"
+          cta="Get Merios on the App Store"
           from="bloodwork"
         />
       </main>

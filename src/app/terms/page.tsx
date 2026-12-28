@@ -13,8 +13,8 @@ import { BreadcrumbSchema } from "@/components/StructuredData";
 // Typography: curly quotes and apostrophes; hyphens inside words are U+2011
 // (non-breaking), so a term never splits across two lines.
 const TERMS_VERSION = "2.3.0";
-const TERMS_DATE = "December 21, 2026";
-const TERMS_DATE_ISO = "2026-12-21";
+const TERMS_DATE = "December 28, 2026";
+const TERMS_DATE_ISO = "2026-12-28";
 
 export const metadata: Metadata = {
   title: "Terms of Service",

@@ -68,7 +68,7 @@ export const SCREENS: Screen[] = [
     question: "What did I do,",
     questionEnd: "and what did it do to me?",
     img: "/images/v2/screens/activity.jpg",
-    alt: "Merios Move & Eat screen, example data: 5.7 miles so far, above a usual 4.7, an Activity score of 96 so far, today’s distance placed against the last 28 days, and a 4.02-mile lunch run from Apple Watch.",
+    alt: "Merios Move & Eat screen, example data: 5.7 miles so far, above a usual 4.7, an Activity score of 96 so far, and today’s distance placed against the last 28 days, with 520 active calories and an average heart rate of 74.",
     caption: "The Move & Eat screen · Example data",
     points: [
       ["Your day, in one line.", "How far you went so far, with your active energy and your average heart rate."],
@@ -84,13 +84,13 @@ export const SCREENS: Screen[] = [
     question: "How is my nervous system doing,",
     questionEnd: "and what can I do now?",
     img: "/images/v2/screens/zen.jpg",
-    alt: "Merios Zen screen, example data: a calm morning, then a busy afternoon. Zen 74 so far, 52 tension minutes against a usual full day of about 50, an energy line, and tension in 15-minute bars with the run set aside.",
+    alt: "Merios Zen screen, example data: a calm morning, then a busy afternoon. Zen 74 so far, 52 tension minutes against a usual full day of about 50, an energy line from 75% at wake-up to 49%, and tension in 15-minute bars with the run set aside.",
     caption: "The Zen screen · Example data",
     points: [
       ["Your day, in tension minutes.", "Minutes when your heart rate sat more than 20 bpm above your usual resting rate, outside a recorded workout, in 15-minute bars."],
       ["Your own baseline.", "The line comes from your resting heart rate, never from an average of other people."],
       ["A reading, not a feeling.", "Coffee, heat or a flight of stairs can count too. A recorded workout never does."],
-      ["Your energy, as a line.", "It runs through your day and names the stretch that took the most. With Merios Plus."],
+      ["Your energy, as a line.", "It runs through your day, with the percentage left and what tension took off. With Merios Plus."],
     ],
   },
 ];

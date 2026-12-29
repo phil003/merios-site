@@ -88,7 +88,7 @@ const FAQ = [
   },
   {
     q: "Does Merios tell me when to train or rest?",
-    a: "No. Merios explains your recovery, sleep and stress against your own usual days. It does not give training instructions: what you do with the reading is your call.",
+    a: "It gives you a reading, not a training plan. With Merios Plus, your Readiness comes with one of four words each morning: Push, Train, Go easy or Rest. It is a wellness guide built from your own nights and your training load, and what you do with it is your call.",
   },
   {
     q: "Does Merios work without an Apple Watch?",
@@ -132,8 +132,8 @@ export default function AppleWatchPage() {
           facts={["No extra device needed", "Free, every day", "Apple Health, read only"]}
           screen={{
             src: "/images/v2/screens/today.jpg",
-            alt: "The Merios Today screen, with example data: 7h24 of sleep and a recovery score of 76.",
-            caption: "The Today screen · Example data",
+            alt: "The Merios Today screen with Merios Plus, example data: 7h24 of sleep, a Readiness of 70 marked Train, and a recovery score of 75.",
+            caption: "Today with Merios Plus · Example data",
           }}
         />
 

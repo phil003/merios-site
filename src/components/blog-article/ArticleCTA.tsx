@@ -45,14 +45,14 @@ export default function ArticleCTA() {
           <div className={styles.ctaScreen}>
             <Image
               src="/images/v2/screens/today.jpg"
-              alt="The Merios Today screen, with example data: sleep 7h24, recovery 76."
+              alt="The Merios Today screen with Merios Plus, example data: sleep 7h24, Readiness 70, recovery 75."
               width={780}
               height={1688}
               sizes="(min-width: 900px) 260px, 200px"
               className={styles.ctaShot}
             />
           </div>
-          <span className={styles.ctaTag}>Example data</span>
+          <span className={styles.ctaTag}>Merios Plus · Example data</span>
         </div>
       </div>
     </section>

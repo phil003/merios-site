@@ -54,8 +54,8 @@ export const PLAN_SHEET = {
       "Reports already written stay readable",
     ],
     screen: {
-      src: "/images/v2/screens/today.jpg",
-      alt: "The Merios Today screen, example data: 7h24 of sleep and a recovery score of 76.",
+      src: "/images/v2/screens/today-free.jpg",
+      alt: "The Merios Today screen on the free plan, example data: 7h24 of sleep, heart rate variability 64 ms and a recovery score of 75, with the Readiness reading blurred and marked Plus.",
     } satisfies Screen,
   },
   plus: {

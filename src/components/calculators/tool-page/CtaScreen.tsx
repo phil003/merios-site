@@ -17,7 +17,7 @@ const SCREENS = {
   },
   today: {
     src: "/images/v2/screens/today.jpg",
-    alt: "The Merios Today screen, with example data: 7h24 of sleep and a recovery of 76.",
+    alt: "The Merios Today screen with Merios Plus, example data: 7h24 of sleep, a Readiness of 70 marked Train, and a recovery score of 75.",
   },
 } as const;
 

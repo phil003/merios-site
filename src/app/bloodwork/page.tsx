@@ -52,7 +52,7 @@ const DEPTH: [string, string, string][] = [
   [
     "Merios Plus",
     "Since your last panel",
-    "Each value next to its last reading, improved or worse, said plainly. One result never stands alone.",
+    "Each value next to its last reading, back inside its range or still outside, said plainly. One result never stands alone.",
   ],
   [
     "Merios Plus",
@@ -138,8 +138,8 @@ export default function BloodworkPage() {
           facts={["Any lab, photo or PDF", "No new blood draw", "160+ biomarkers"]}
           screen={{
             src: "/images/v2/screens/blood-panel.jpg",
-            alt: "Merios panel screen, example data: 42 markers, 38 inside the lab's ranges, grouped by system.",
-            caption: "The Blood screen · Example data",
+            alt: "Merios panel screen, example data: 38 of 42 markers inside the lab's ranges, grouped into 6 systems, with Kidney open.",
+            caption: "The panel screen · Example data",
           }}
         />
 
@@ -162,13 +162,13 @@ export default function BloodworkPage() {
                 <div className="pth-phone__frame">
                   <Image
                     src="/images/v2/screens/scan-check.jpg"
-                    alt="Merios check screen after a scan, example data: 42 values read, 2 to check before saving."
+                    alt="Merios review screen after a scan, example data: 42 markers read and matched, 1 unit to confirm before saving."
                     width={780}
                     height={1688}
                     sizes="(min-width: 900px) 300px, 74vw"
                   />
                 </div>
-                <figcaption>The check screen · Example data</figcaption>
+                <figcaption>The review screen · Example data</figcaption>
               </figure>
             </div>
           </div>

@@ -24,7 +24,7 @@ const STEPS: Step[] = [
     body: "A photo or a PDF, from any lab. Every marker is read, placed in its range and tracked. Most reports read in under a minute, and nothing is saved until you check it.",
     facts: [],
     img: "/images/v2/screens/scan-check.jpg",
-    alt: "Merios check screen after a scan: 42 values read, 2 to check before saving.",
+    alt: "Merios review screen after a scan, example data: 42 markers read and matched, 1 unit to confirm before saving.",
   },
   {
     key: "report",
@@ -32,15 +32,15 @@ const STEPS: Step[] = [
     body: "Your lab’s own range, explained in plain words: what each marker is, and where yours sits.",
     facts: [],
     img: "/images/v2/screens/blood-panel.jpg",
-    alt: "Merios panel screen: 42 markers, 38 inside the lab’s ranges, grouped by system.",
+    alt: "Merios panel screen, example data: 38 of 42 markers inside the lab’s ranges, grouped into 6 systems, with Kidney open.",
   },
   {
     key: "marker",
     title: "See what moved since last time.",
-    body: "Each marker is followed report to report, so one result never stands alone. Improved or worse, said plainly.",
+    body: "Each marker is followed report to report, so one result never stands alone. Back inside its range or still outside, said plainly.",
     facts: [],
     img: "/images/v2/screens/compare.jpg",
-    alt: "Merios screen comparing LDL cholesterol across two panels, from 112 to 104 mg/dL.",
+    alt: "Merios Since your last panel screen, example data: 42 values next to their earlier reading, with LDL cholesterol from 112 to 104 mg/dL, still above its range.",
   },
   {
     key: "bioage",
@@ -48,7 +48,7 @@ const STEPS: Step[] = [
     body: "Markers grouped into the systems they belong to. A biological age from PhenoAge, a published model that reads 9 standard markers. A way of reading your report, not a prediction.",
     facts: [["9", "markers · PhenoAge"], ["2018", "Levine et al."]],
     img: "/images/v2/screens/bio-age.jpg",
-    alt: "Merios phenotypic age screen: 32.2 years, read from 9 markers of one draw.",
+    alt: "Merios biological age screen, example data: 32.2 years for a calendar age of 34, calculated from 9 markers of one panel.",
   },
 ];
 

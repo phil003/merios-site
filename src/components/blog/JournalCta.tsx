@@ -4,7 +4,7 @@ import styles from "./blog.module.css";
 /**
  * Closing band of the journal (Open Sky mockup): a dawn plate with the
  * eyebrow, the H2 and its italic human words, the ink pill, and the app's
- * check screen after a scan, the subject of the line (instead of the
+ * review screen after a scan, the subject of the line (instead of the
  * mockup's lake video: the journal shows the subject, not a mood). The
  * screen carries example data, and says so. "Get the app" goes through
  * /early-access, like the nav, so the US / rest-of-world routing applies.
@@ -37,7 +37,7 @@ export default function JournalCta() {
             <div className={styles.ctaPhone}>
               <Image
                 src="/images/v2/screens/scan-check.jpg"
-                alt="The Merios check screen after a scan, with example data: 42 values read, 2 to check."
+                alt="The Merios review screen after a scan, with example data: 42 markers read, 1 unit to confirm."
                 width={780}
                 height={1688}
                 sizes="(min-width: 900px) 280px, 240px"

@@ -3,18 +3,19 @@ import { keepHyphens } from "./text";
 
 /* Free and Plus (Home2 v24, "06"): a glass card and the frame's one ink block.
    The one place on the page that says what is free and what is Plus. Facts
-   as of the App Store listing: the daily side is free for good; Merios Plus is
-   $44 a year with a 3-day free trial on the annual plan, with monthly and
+   as of the 2.3: the daily scores and manual entry are free for good; Merios Plus is
+   $79 a year with a 3-day free trial on the annual plan, with monthly and
    weekly plans also available. Prices in US dollars. */
 
 const FREE = [
-  "Three rings every morning: Activity, Recovery and Zen",
+  "Your Sleep, Activity and Zen scores, every day",
   "365 days imported from Apple Health, read only",
-  "Morning check-in, Breathe, live monitor and journal",
-  "Your first lab report, scanned and read in its ranges",
+  "Morning check-in, weekly challenge and Breathe",
+  "Blood values entered by hand, each in its range",
 ];
 const PLUS = [
-  "Every report after the first, next to the ones before",
+  "Lab reports scanned from a photo or a PDF, side by side",
+  "Your Readiness each morning, and the detail behind every score",
   "Biological age, recomputed with every new report",
   "Links between your blood and your daily data",
   "A monthly report, and a full year of every daily line",
@@ -27,11 +28,11 @@ export default function Plans() {
         <p className="hv2-eyebrow">06 · Free and Plus</p>
         <div className="hv2-headrow">
           <h2 className="hv2-h2" id="plans-title">
-            Start free. <em>Add Plus when your next blood test lands.</em>
+            Start free. <em>Add Plus when you want the detail.</em>
           </h2>
           <p className="hv2-lead">
-            Your rings, your mornings and your first lab report stay free for
-            good. Plus follows every report after it, next to your days.
+            Your daily scores and the blood values you type in stay free for
+            good. Plus scans your reports and reads them next to your days.
           </p>
         </div>
 
@@ -59,7 +60,7 @@ export default function Plans() {
           <article className="hv2-plan hv2-plan--plus">
             <h3 className="hv2-plan__name">Merios Plus</h3>
             <p className="hv2-plan__price">
-              <b>$44</b>
+              <b>$79</b>
               <span>a year</span>
             </p>
             <p className="hv2-plan__note">

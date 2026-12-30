@@ -21,7 +21,7 @@ const STEPS: Step[] = [
   {
     key: "scan",
     title: "Scan any lab report.",
-    body: "A photo or a PDF, from any lab. Every marker is read, placed in its range and tracked. Most reports read in under a minute, nothing is saved until you check it, and your first report is free.",
+    body: "A photo or a PDF, from any lab. Every marker is read, placed in its range and tracked. Most reports read in under a minute, and nothing is saved until you check it.",
     facts: [],
     img: "/images/v2/screens/scan-check.jpg",
     alt: "Merios check screen after a scan: 42 values read, 2 to check before saving.",

@@ -21,13 +21,13 @@ export const metadata: Metadata = {
   // append a second "| Merios".
   title: { absolute: "Blood Test Tracking App: How Merios Works" },
   description:
-    "Merios is a blood test tracking app: upload a lab report, track every biomarker over time, and see what changed. $44/year after a 3-day free trial, on iPhone.",
+    "Merios is a blood test tracking app: upload a lab report, track every biomarker over time, and see what changed. $79/year after a 3-day free trial, on iPhone.",
   robots: { index: true, follow: true },
   alternates: { canonical: "https://merios.life/how-it-works" },
   openGraph: {
     title: "Blood Test Tracking App: How Merios Works",
     description:
-      "Merios is a blood test tracking app: upload a lab report, track every biomarker over time, and see what changed. $44/year after a 3-day free trial, on iPhone.",
+      "Merios is a blood test tracking app: upload a lab report, track every biomarker over time, and see what changed. $79/year after a 3-day free trial, on iPhone.",
     url: "https://merios.life/how-it-works",
     siteName: "Merios",
     type: "website",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Blood Test Tracking App: How Merios Works",
     description:
-      "Merios is a blood test tracking app: upload a lab report, track every biomarker over time, and see what changed. $44/year after a 3-day free trial, on iPhone.",
+      "Merios is a blood test tracking app: upload a lab report, track every biomarker over time, and see what changed. $79/year after a 3-day free trial, on iPhone.",
   },
 };
 
@@ -47,12 +47,12 @@ const howToJsonLd = {
   "@type": "HowTo",
   name: "How to interpret your blood test results with Merios",
   description:
-    "Merios is a blood test tracking app: upload a lab report, track every biomarker over time, and see what changed. $44/year after a 3-day free trial, on iPhone.",
+    "Merios is a blood test tracking app: upload a lab report, track every biomarker over time, and see what changed. $79/year after a 3-day free trial, on iPhone.",
   step: [
     {
       "@type": "HowToStep",
       name: "Connect",
-      text: "Start with the Apple Watch you already wear, through Apple Health (your last 365 days, read only, no extra device), or with the blood test you already have (your first report is scanned free). Add the other when it comes, or enter any marker by hand.",
+      text: "Start with the Apple Watch you already wear, through Apple Health (your last 365 days, read only, no extra device), or with the blood test you already have (scanning is part of Merios Plus). Add the other when it comes, or enter any marker by hand.",
       url: "https://merios.life/how-it-works#connect",
     },
     {
@@ -76,7 +76,7 @@ type ConnectBlock = {
   title: string;
   copy: string;
   meta: string;
-  /** A short tag beside the meta line ("First report free"). */
+  /** A short tag beside the meta line ("Part of Merios Plus"). */
   tag?: string;
   /** The way in's own page (two paths, 2.2). */
   more?: { label: string; href: string };
@@ -88,7 +88,7 @@ const CONNECT_BLOCKS: ConnectBlock[] = [
     title: "Your Apple Watch, through Apple Health",
     copy: "Your last 365 days of sleep, heart rate, HRV and activity flow in on first authorization, read only, and keep syncing in the background. No extra device needed.",
     meta: "One tap · continuous",
-    tag: "Free, every day",
+    tag: "Daily scores free",
     more: { label: "With your Apple Watch", href: "/apple-watch" },
   },
   {
@@ -96,7 +96,7 @@ const CONNECT_BLOCKS: ConnectBlock[] = [
     title: "Your blood test, scanned",
     copy: "Photograph a report or upload its PDF, from any lab. Each marker is read with its unit and date, and its reference range stays exactly as your lab printed it. Nothing joins your timeline until you check it.",
     meta: "PDF · JPG · HEIC",
-    tag: "First report free",
+    tag: "Part of Merios Plus",
     more: { label: "With your blood test", href: "/bloodwork" },
   },
   {
@@ -105,6 +105,7 @@ const CONNECT_BLOCKS: ConnectBlock[] = [
     // U+2011 non-breaking hyphens: a hyphenated term never splits across lines.
     copy: "Add a single marker, a blood pressure reading or a note. Everything you enter joins the same timeline as the imports — no second\u2011class data.",
     meta: "Any marker · any unit",
+    tag: "Always free",
   },
 ];
 

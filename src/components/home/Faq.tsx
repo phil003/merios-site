@@ -15,7 +15,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Can Merios read the blood test results I already have?",
-    a: "Yes. You scan a PDF or a photo of a report from any lab: your first report is read free, and every report after it is part of Merios Plus. Merios extracts each marker with its unit and reference range, you confirm the values, and they join your timeline. Merios does not keep the scanned file; the AI service that reads it (OpenAI) may keep the request for up to 30 days for abuse monitoring, never for training.",
+    a: "Yes. You scan a PDF or a photo of a report from any lab with Merios Plus, or type the values in by hand for free. Merios extracts each marker with its unit and reference range, you confirm the values, and they join your timeline. Merios does not keep the scanned file; the AI service that reads it (OpenAI) may keep the request for up to 30 days for abuse monitoring, never for training.",
   },
   {
     q: "Does Merios work with Apple Watch?",
@@ -35,7 +35,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "How much does Merios cost?",
-    a: "The daily view is free for good. Your first lab report is scanned and read free too. Merios Plus, which adds every report after the first, blood trends, biological age and a monthly report, is a subscription with a free trial; current prices are on the pricing page.",
+    a: "Your daily scores and the blood values you type in are free for good. Merios Plus, which adds lab report scans, the detail behind every score, blood trends, biological age and a monthly report, is a subscription with a free trial; current prices are on the pricing page.",
   },
 ];
 

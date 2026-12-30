@@ -54,7 +54,7 @@ https://claude.ai/artifact/CUAH78HxxqqsjxU9Ph5xue):
 - **The watch way**: `/apple-watch`. "Your Apple Watch knows more than it tells
   you." · "No extra device needed." · "Free, every day."
 - **The blood way**: `/bloodwork`. "Your last blood test, finally readable." ·
-  "First report free. No new blood draw."
+  "Any lab, photo or PDF. No new blood draw."
 - **The bridge**: "Your blood test sees one day. Your watch saw the other 364."
   **Signature**: "Merios, the preventive health platform for your iPhone."
 
@@ -65,12 +65,14 @@ scope) plus `src/components/paths/` (`PathHero`, `PathFaq`, `PathClose`,
 
 Claims (the site says what the live app does, no more, no less):
 
-- Free = the daily side (Apple Health import, Today, Sleep, Activity, Zen and
-  their 24-hour and 7-day charts, morning check-in, weekly challenge, Breathe,
-  journal) **and the first lab report**, scanned and read. Merios Plus = every
-  report after the first, blood in depth, biological age, the 7-day score, a
-  full year of every daily line, the monthly report. Source: the App Store
-  listing of the live version (`app/REFONTE_UX_2.2/METADONNEES_ASC_2.2.md`).
+- Since the 2.3: Free = the daily scores (Apple Health import, Sleep, Activity
+  and Zen scores, morning check-in, weekly challenge, Breathe), markers entered
+  by hand with their range, and the latest lab report readable. Merios Plus =
+  scanning a lab report **from the first one**, Readiness, the detail behind
+  each score, blood in depth, biological age, the 7-day score, a full year of
+  every daily line, the monthly report. Never write "first report free".
+  Source: `src/constants/entitlements.ts` in the app repository. Price of the
+  annual plan: $79 since 30 Dec 2026 (monthly $12.99, weekly $4.99).
 - "Explained", never a training instruction ("push or rest") until the live
   app gives one. What a later version adds reaches the site on its release day.
 - Garmin, Oura and Whoop are competitors, never sources: Merios reads Apple

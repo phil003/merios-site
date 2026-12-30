@@ -5,7 +5,7 @@
  * Open Sky port, Nov 25, 2026): the table rows became the three plan cards,
  * the comparison paragraph became the chart. Prices are held in cents so the
  * toggle's equivalents are computed, not typed. When the price changes, edit
- * BILLING, the Merios row of PRICE_CHART, and every "$44" in page.tsx (H1,
+ * BILLING, the Merios row of PRICE_CHART, and every "$79" in page.tsx (H1,
  * prose, FAQ, metadata, JSON-LD).
  */
 
@@ -21,7 +21,7 @@ export type Billing = {
 export const BILLING_ORDER: readonly BillingId[] = ["annual", "monthly", "weekly"];
 
 export const BILLING: Record<BillingId, Billing> = {
-  annual: { label: "Annual", cents: 4400, per: "/ year" },
+  annual: { label: "Annual", cents: 7900, per: "/ year" },
   monthly: { label: "Monthly", cents: 1299, per: "/ month" },
   weekly: { label: "Weekly", cents: 499, per: "/ week" },
 };
@@ -45,12 +45,12 @@ export const PLAN_SHEET = {
     name: "Merios",
     price: "Free",
     note: "for good",
-    lead: "The daily side of the app, and your first lab report.",
+    lead: "Your daily scores, and your blood values typed in by hand.",
     features: [
-      "Today, Sleep, Activity and Zen, every day",
-      "Your first lab report, scanned and read",
-      "Every value in its range, and markers by hand",
-      "Morning check-in, weekly challenge, Breathe and journal",
+      "Your Sleep, Activity and Zen scores, every day",
+      "Markers entered by hand, each in its range",
+      "Your latest lab report, every value in its range",
+      "Morning check-in, weekly challenge and Breathe",
       "Reports already written stay readable",
     ],
     screen: {
@@ -64,7 +64,8 @@ export const PLAN_SHEET = {
     trialElsewhere: "Trial on annual only",
     includes: "Everything in Merios, plus:",
     features: [
-      "Every lab report after the first, from a PDF or a photo",
+      "Your lab reports scanned, from a PDF or a photo",
+      "Your Readiness each morning, and the detail behind every score",
       "Blood in depth: each value next to its last, trends and systems",
       "Your PhenoAge biological age",
       "Your 7-day score, the patterns in your days and the monthly report",
@@ -123,10 +124,10 @@ export const PRICE_CHART = {
   rows: [
     {
       name: "Merios Plus",
-      note: "$44 a year, + $0 to ~$300 for your own panel",
+      note: "$79 a year, + $0 to ~$300 for your own panel",
       marks: [
-        { kind: "reads", from: 0, to: 44 },
-        { kind: "ownPanel", from: 44, to: 344 },
+        { kind: "reads", from: 0, to: 79 },
+        { kind: "ownPanel", from: 79, to: 379 },
       ],
     },
     {
@@ -176,7 +177,7 @@ export const WATCH_COMPARE = {
       name: "Merios",
       what: "The Apple Watch you already wear",
       price: "$0",
-      note: "The daily side is free, for good. Merios Plus, $44 a year, is for your blood tests over time.",
+      note: "The daily scores are free, for good. Merios Plus, $79 a year, adds the detail behind them and your blood tests over time.",
       merios: true,
     },
     {

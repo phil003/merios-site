@@ -229,8 +229,8 @@ export default function Page() {
               <p>
                 Already have your bloodwork? <a href={APP_STORE}>Merios</a> reads it next to your Apple Watch stress and
                 recovery data. Merios is a preventive health platform, not a medical device: it tracks 160+ biomarkers
-                over time on iPhone with iOS 15.1 or later. The Daily is free; scanning a lab report is part of Merios
-                Plus ($44/year, 3-day free trial on the annual plan).
+                over time on iPhone with iOS 15.1 or later. Your daily scores are free; scanning a lab report is part of Merios
+                Plus ($79/year, 3-day free trial on the annual plan).
               </p>
             </div>
 

@@ -60,7 +60,7 @@
   color: var(--color-ink);
 }
 
-/* The one phone (a real 2.2 screen, example data) */
+/* The one phone (a real 2.3 screen, example data) */
 .pth-phone { position: relative; width: min(300px, 74vw); margin-inline: auto; }
 .pth-phone__frame {
   position: relative;

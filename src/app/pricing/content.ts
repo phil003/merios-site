@@ -54,8 +54,8 @@ export const PLAN_SHEET = {
       "Reports already written stay readable",
     ],
     screen: {
-      src: "/images/v2/screens/today.jpg",
-      alt: "The Merios Today screen, example data: 7h24 of sleep and a recovery score of 76.",
+      src: "/images/v2/screens/today-free.jpg",
+      alt: "The Merios Today screen on the free plan, example data: 7h24 of sleep, heart rate variability 64 ms and a recovery score of 75, with the Readiness reading blurred and marked Plus.",
     } satisfies Screen,
   },
   plus: {
@@ -72,7 +72,7 @@ export const PLAN_SHEET = {
     ],
     screen: {
       src: "/images/v2/screens/blood-panel.jpg",
-      alt: "The Merios blood panel screen, example data: 42 markers, 38 inside the lab's ranges, grouped by system.",
+      alt: "The Merios blood panel screen, example data: 38 of 42 markers inside the lab's ranges, grouped into 6 systems, with Kidney open.",
     } satisfies Screen,
   },
   lab: {
@@ -86,7 +86,7 @@ export const PLAN_SHEET = {
     /** What happens to the panel: Merios reads it, you check the values. */
     screen: {
       src: "/images/v2/screens/scan-check.jpg",
-      alt: "The Merios scan check screen, example data: 42 values read from a Quest Diagnostics report, 2 of them to check.",
+      alt: "The Merios scan review screen, example data: 42 markers read from a Quest Diagnostics report, 1 unit to confirm.",
     } satisfies Screen,
   },
 } as const;

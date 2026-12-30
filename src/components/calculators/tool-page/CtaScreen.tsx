@@ -5,11 +5,11 @@ import css from "./toolPage.module.css";
 const SCREENS = {
   "bio-age": {
     src: "/images/v2/screens/bio-age.jpg",
-    alt: "The Merios biological age screen, with example data: a phenotypic age of 32.2 years.",
+    alt: "The Merios biological age screen, with example data: 32.2 years, for a calendar age of 34.",
   },
   "blood-panel": {
     src: "/images/v2/screens/blood-panel.jpg",
-    alt: "The Merios blood panel screen, with example data: 42 markers grouped by system.",
+    alt: "The Merios blood panel screen, with example data: 38 of 42 markers inside their range, grouped by system.",
   },
   compare: {
     src: "/images/v2/screens/compare.jpg",
@@ -17,7 +17,7 @@ const SCREENS = {
   },
   today: {
     src: "/images/v2/screens/today.jpg",
-    alt: "The Merios Today screen, with example data: 7h24 of sleep and a recovery of 76.",
+    alt: "The Merios Today screen with Merios Plus, example data: 7h24 of sleep, a Readiness of 70 marked Train, and a recovery score of 75.",
   },
 } as const;
 

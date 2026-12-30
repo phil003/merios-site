@@ -134,7 +134,7 @@ export default function EarlyAccessPage() {
                 <div className={styles.phoneFrame}>
                   <Image
                     src="/images/v2/screens/today.jpg"
-                    alt="The Merios Today screen, with example data: 7h24 of sleep and a recovery score of 76."
+                    alt="The Merios Today screen with Merios Plus, example data: 7h24 of sleep, a Readiness of 70 marked Train, and a recovery score of 75."
                     width={780}
                     height={1688}
                     preload
@@ -143,7 +143,7 @@ export default function EarlyAccessPage() {
                   />
                 </div>
                 <figcaption className={styles.phoneCaption}>
-                  Example data
+                  Merios Plus · Example data
                 </figcaption>
               </figure>
             </div>

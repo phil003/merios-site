@@ -10,7 +10,7 @@ import s from "./pricing.module.css";
  *
  * Still the page's price table (caption, column headers, one row per plan),
  * drawn as three cards: Free (glass, Today screen), Plus (the ink card, blood
- * panel screen) and Blood work (dashed, scan check screen). Explicit table
+ * panel screen) and Blood work (dashed, scan review screen). Explicit table
  * roles keep the semantics when CSS turns rows into cards. The server render
  * is the annual plan, so the static HTML reads "Merios Plus · $79 / year".
  */

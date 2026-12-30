@@ -4,7 +4,7 @@ import { keepHyphens } from "./text";
 
 /* Your days (Home2 v24, "01" since the two doors: second on the page): the year in 365 dots, one apricot blood-draw
    day and 364 days Apple Health already counted; then the three rings, each
-   opening its full screen of the app (2.2, example data): Sleep, Activity and
+   opening its full screen of the app (2.3, example data): Sleep, Activity and
    Zen, with the question each one answers and four points from the app's own
    texts. Server-rendered, no JS. */
 
@@ -42,7 +42,8 @@ type Screen = {
   points: [string, string][];
 };
 
-// Questions from the App Store 2.2 listing; points from the app's own texts.
+// The screens are the 2.3 app with its example data. Every number and label in
+// the texts can be read on the image; readings that need Plus say so.
 export const SCREENS: Screen[] = [
   {
     key: "sleep",
@@ -51,13 +52,13 @@ export const SCREENS: Screen[] = [
     question: "Did I recover,",
     questionEnd: "and what about tonight?",
     img: "/images/v2/screens/sleep.jpg",
-    alt: "Merios Sleep screen, example data: 7h24 asleep, 6 minutes under your need, Recovery 75, last night drawn in sleep stages with heart rate, and tonight’s plan, lights out by 11:15 PM.",
+    alt: "Merios Sleep screen, example data: 7 h 01 min a night over the last 14 nights, 29 minutes under your need. Last night, 7 h 24 min asleep, a strong Recovery of 75, the night drawn in sleep stages, HRV 64 ms and resting heart rate 52 bpm.",
     caption: "The Sleep screen · Example data",
     points: [
-      ["Last night, in one sentence.", "How long you slept, against the sleep you need. Your need is learned from the nights that left you rested."],
-      ["Your night, drawn.", "Awake, REM, core and deep sleep from your Apple Watch, with your heart rate across the night."],
+      ["Your last 14 nights.", "Your average night, against the sleep you need. The comparison comes with Merios Plus."],
+      ["Last night, drawn.", "How long you slept, from when to when, and each sleep stage your Apple Watch recorded."],
       ["A Recovery score.", "Your sleep, heart rate variability and resting heart rate, read against your own usual nights."],
-      ["Tonight, planned.", "Set a wake-up time and Merios gives you a lights-out time and a wind-down reminder."],
+      ["Your heart overnight.", "Your heart rate variability and your resting heart rate, right under the night."],
     ],
   },
   {
@@ -67,12 +68,12 @@ export const SCREENS: Screen[] = [
     question: "What did I do,",
     questionEnd: "and what did it do to me?",
     img: "/images/v2/screens/activity.jpg",
-    alt: "Merios Activity screen, example data: a 4-mile lunch run and 8,100 steps, an Activity score of 96 so far, the run from Apple Watch with a How did it feel? choice, and the last 7 days of training load.",
-    caption: "The Activity screen · Example data",
+    alt: "Merios Move & Eat screen, example data: 5.7 miles so far, above a usual 4.7, an Activity score of 96 so far, and today’s distance placed against the last 28 days, with 520 active calories and an average heart rate of 74.",
+    caption: "The Move & Eat screen · Example data",
     points: [
-      ["Your day, in one line.", "A 4-mile lunch run and 8,100 steps, next to what a usual day looks like for you."],
-      ["Every workout.", "Distance, pace and time from your Apple Watch, and how it felt, from easy to all out."],
-      ["Your week of training.", "The load of your last 7 days, next to your 4-week average."],
+      ["Your day, in one line.", "How far you went so far, with your active energy and your average heart rate."],
+      ["Today against your usual.", "Where today sits next to your last 28 days. The comparison comes with Merios Plus."],
+      ["Every workout.", "Distance, pace and time, from your Apple Watch."],
       ["A score that builds.", "Your Activity score rises through the day and settles at 9 PM."],
     ],
   },
@@ -83,13 +84,13 @@ export const SCREENS: Screen[] = [
     question: "How is my nervous system doing,",
     questionEnd: "and what can I do now?",
     img: "/images/v2/screens/zen.jpg",
-    alt: "Merios Zen screen, example data: a calm morning, then a busy afternoon. Zen 74 so far, 52 tension minutes in 15-minute bars, the run set aside, and Breathe with four rhythms.",
+    alt: "Merios Zen screen, example data: a calm morning, then a busy afternoon. Zen 74 so far, 52 tension minutes against a usual full day of about 50, an energy line from 75% at wake-up to 49%, and tension in 15-minute bars with the run set aside.",
     caption: "The Zen screen · Example data",
     points: [
       ["Your day, in tension minutes.", "Minutes when your heart rate sat more than 20 bpm above your usual resting rate, outside a recorded workout, in 15-minute bars."],
       ["Your own baseline.", "The line comes from your resting heart rate, never from an average of other people."],
       ["A reading, not a feeling.", "Coffee, heat or a flight of stairs can count too. A recorded workout never does."],
-      ["Breathe.", "Four guided rhythms, Settle, Reset, Focus and Unwind, from 1 to 10 minutes."],
+      ["Your energy, as a line.", "It runs through your day, with the percentage left and what tension took off. With Merios Plus."],
     ],
   },
 ];
@@ -209,7 +210,7 @@ export function RingScreens() {
               src={s.img}
               alt={s.alt}
               width={780}
-              height={1696}
+              height={1688}
               sizes="(max-width: 999px) 240px, 270px"
             />
             <figcaption>{s.caption}</figcaption>
